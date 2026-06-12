@@ -1,0 +1,15 @@
+{
+  "severity": "High",
+  "false_positive_score": 10,
+  "case_should_be_created": true,
+  "case_title": "SMB Activity Targeting Windows Print Spooler Named Pipe",
+  "case_summary": "An SMB-related alert was generated involving access to the \\spoolss named pipe on an internal system. The activity targeted a Windows service that has historically been abused in attack chains. Immediate investigation is recommended to determine whether the activity was authorized and whether any additional suspicious behavior occurred.",
+  "threat_narrative": "Network telemetry shows SMB communication associated with the Windows print spooler interface. While the alert does not confirm successful exploitation, interaction with this sensitive service increases security concern due to the nature of the targeted functionality. Additional validation is required to determine the intent and impact of the activity.",
+  "recommended_action": {
+    "type": "Immediate",
+    "detail": "Review SMB and authentication logs for the affected host, validate whether the source system is authorized to communicate with the service, and investigate any related activity occurring before or after the event."
+  },
+  "case_tags": ["smb", "windows", "print-spooler", "spoolss-named-pipe", "potential-exploitation"],
+  "confidence": "High",
+  "reasoning": "The alert indicates SMB traffic involving the \\spoolss named pipe and triggered a file-overlap detection during SMB file operations. Access to the Windows print spooler interface over SMB is uncommon in many environments and has historically been associated with exploitation activity targeting Windows services. Although the signature does not confirm successful exploitation, the combination of SMB activity directed at a sensitive named pipe and repeated alert generation justifies immediate investigation."
+}

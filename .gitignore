@@ -1,0 +1,36 @@
+# --- Secrets (NEVER commit) ---
+.env
+
+# --- Python ---
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+venv/
+.venv/
+
+# --- OS / editor junk ---
+.DS_Store
+
+# --- Large dataset (download separately — see RUNNING.md) ---
+data/NUSW-NB15_GT.csv
+# stray working copy at the repo root (the canonical location is data/)
+/NUSW-NB15_GT.csv
+
+# --- Local run output that should not be versioned ---
+Triaged/
+logs/
+Eval_backup_*/
+run_evaluator_batch_*.log
+*.err
+# default output filenames written by evaluate_triage_against_gt.py
+triage_vs_gt_details.csv
+triage_vs_gt_missed_gt.csv
+triage_vs_gt_summary.json
+# scratch triage outputs produced by the README quick-start commands
+/triage_results*.json
+
+# --- Heavy runtime artifacts kept outside the repo on the cluster ---
+ollama.sif
+ollama_models/
+ollama_home/

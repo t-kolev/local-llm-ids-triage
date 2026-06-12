@@ -1,0 +1,15 @@
+{
+  "severity": "Medium",
+  "false_positive_score": 40,
+  "case_should_be_created": true,
+  "case_title": "One-Directional FTP Control-Channel Anomaly",
+  "case_summary": "An alert was generated because FTP control-channel traffic was observed in only one direction, originating from the FTP service port, which prevents normal application-layer validation. Although the signature does not indicate a confirmed attack, the one-directional pattern on a network service warrants further review. Investigation is recommended to determine whether the behaviour reflects benign network conditions or anomalous activity.",
+  "threat_narrative": "The observed FTP communication lacked the bidirectional traffic normally expected during a valid session and was seen originating from the service port. Such conditions can result from benign causes including incomplete captures or interrupted connections, but they may also indicate abnormal interaction involving the service. Additional context is required to determine the significance of the event.",
+  "recommended_action": {
+    "type": "Investigate",
+    "detail": "Review connection logs, validate expected FTP activity, identify the communicating systems, and determine whether similar anomalies are present elsewhere in the environment."
+  },
+  "case_tags": ["ftp", "network-anomaly", "protocol-validation", "one-directional-flow", "investigation-required"],
+  "confidence": "Medium",
+  "reasoning": "The alert was generated because traffic on an FTP control channel was observed in only one direction, preventing normal application-layer validation. The flow originates from the FTP service port rather than terminating at it, which is itself an unusual pattern. This condition can occur for benign reasons such as incomplete captures, asymmetric routing, or interrupted connections, but it may also reflect abnormal behaviour involving the service. The signature does not provide direct evidence of exploitation; however, the one-directional pattern on an FTP service warrants analyst review before the alert is dismissed."
+}

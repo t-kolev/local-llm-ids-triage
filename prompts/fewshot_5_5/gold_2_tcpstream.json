@@ -1,0 +1,15 @@
+{
+  "severity": "Low",
+  "false_positive_score": 90,
+  "case_should_be_created": false,
+  "case_title": "TCP Stream Invalid ACK Protocol Anomaly",
+  "case_summary": "A TCP stream anomaly alert was generated due to an invalid acknowledgement condition. No malicious payload, exploit indicator, or suspicious follow-on activity is visible in the available telemetry. The event is most consistent with network noise or protocol handling irregularities and does not warrant case creation.",
+  "threat_narrative": "The detection was triggered by abnormal TCP stream behavior rather than application-layer activity. Protocol identification failed and the alert provides no evidence of successful interaction with a targeted service. The observed behavior is more indicative of malformed traffic or stream processing issues than malicious activity.",
+  "recommended_action": {
+    "type": "Close",
+    "detail": "Close the alert as a likely false positive and continue monitoring for recurring protocol or sensor-related anomalies."
+  },
+  "case_tags": ["tcp", "stream-anomaly", "invalid-ack", "false-positive", "network-noise"],
+  "confidence": "Medium",
+  "reasoning": "The alert is based on an invalid TCP acknowledgement condition rather than the detection of malicious content or exploit activity. The application protocol could not be identified and no additional indicators of compromise are present in the available telemetry. While the signature fired frequently, repeated protocol anomalies alone are insufficient to indicate malicious activity, making the event more consistent with network noise, malformed traffic, or stream handling issues."
+}

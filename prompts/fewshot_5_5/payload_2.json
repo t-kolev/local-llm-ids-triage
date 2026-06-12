@@ -1,0 +1,35 @@
+{
+  "alert_id": "1768134883.6263681",
+  "timestamp": "2026-01-11 13:34:43.687000",
+  "location": "/var/log/suricata/eve.json",
+  "agent": {
+    "name": "vm_agent",
+    "ip": "10.0.2.15"
+  },
+  "rule": {
+    "id": "86601",
+    "level": 3,
+    "description": "Suricata: Alert - SURICATA STREAM ESTABLISHED invalid ack",
+    "groups": [
+      "ids",
+      "suricata"
+    ],
+    "fired_times": 3975
+  },
+  "network": {
+    "event_type": "alert",
+    "proto": "TCP",
+    "app_proto": "failed",
+    "src_ip": "59.166.0.6",
+    "src_port": 56108,
+    "dest_ip": "149.171.126.6",
+    "dest_port": 62265
+  },
+  "ids_alert": {
+    "signature": "SURICATA STREAM ESTABLISHED invalid ack",
+    "signature_id": 2210029,
+    "severity": 3,
+    "action": "allowed",
+    "category": "Generic Protocol Command Decode"
+  }
+}

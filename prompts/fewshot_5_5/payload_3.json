@@ -1,0 +1,35 @@
+{
+  "alert_id": "1768134764.354837",
+  "timestamp": "2026-01-11 13:32:44.781000",
+  "location": "/var/log/suricata/eve.json",
+  "agent": {
+    "name": "vm_agent",
+    "ip": "10.0.2.15"
+  },
+  "rule": {
+    "id": "86601",
+    "level": 3,
+    "description": "Suricata: Alert - SURICATA Applayer Detect protocol only one direction",
+    "groups": [
+      "ids",
+      "suricata"
+    ],
+    "fired_times": 225
+  },
+  "network": {
+    "event_type": "alert",
+    "proto": "TCP",
+    "app_proto": "ftp",
+    "src_ip": "149.171.126.14",
+    "src_port": 21,
+    "dest_ip": "175.45.176.0",
+    "dest_port": 41600
+  },
+  "ids_alert": {
+    "signature": "SURICATA Applayer Detect protocol only one direction",
+    "signature_id": 2260002,
+    "severity": 3,
+    "action": "allowed",
+    "category": "Generic Protocol Command Decode"
+  }
+}

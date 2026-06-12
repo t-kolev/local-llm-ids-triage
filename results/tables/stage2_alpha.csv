@@ -1,0 +1,7 @@
+cell,field,alpha,ci_low,ci_high,n_replicates,n_alerts_valid,note
+gemma4_e4b,severity,0.705,0.558,0.8028,3,77,
+gemma4_e4b,recommended_action,0.5186,0.3728,0.6416,3,77,
+qwen3_14b,severity,0.4972,0.353,0.6111,3,77,
+qwen3_14b,recommended_action,0.3877,0.2167,0.5426,3,77,
+qwen3_4b,severity,0.4247,0.2391,0.5841,3,77,
+qwen3_4b,recommended_action,0.3463,0.189,0.509,3,77,

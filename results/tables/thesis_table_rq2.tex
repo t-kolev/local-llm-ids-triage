@@ -1,0 +1,19 @@
+\begin{table}[ht]
+\centering
+\caption{Stage 3 — RQ2 view-mode ablation (v2 prompt, $T=0.3$,
+$n=3$ replicates per cell except where noted). The MINIMAL/qwen3:4b cell
+was excluded due to a serving-layer failure unrelated to model behaviour.
+AUTO is omitted because it coincided with STANDARD on the eval set.}
+\label{tab:rq2}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+View & Model & TP & FP & FN & TN & Precision & Recall & F1 & $\alpha_{sev}$ \\
+\midrule
+FULL & qwen3\\_14b & 12.0 ± 0.0 & 51.0 ± 2.0 & 1.0 ± 0.0 & 13.0 ± 2.0 & 0.191 ± 0.006 & 0.923 ± 0.000 & 0.316 ± 0.008 & 0.463 [0.31, 0.60] \\
+ & qwen3\\_4b ($n=2$) & 3.0 ± 0.0 & 8.0 ± 1.4 & 10.0 ± 0.0 & 56.0 ± 1.4 & 0.275 ± 0.035 & 0.231 ± 0.000 & 0.250 ± 0.015 & 0.618 [0.40, 0.77] \\
+MINIMAL & qwen3\\_14b & 10.7 ± 1.5 & 48.3 ± 2.3 & 2.3 ± 1.5 & 15.7 ± 2.3 & 0.180 ± 0.017 & 0.821 ± 0.118 & 0.296 ± 0.030 & 0.716 [0.49, 1.00] \\
+STANDARD & qwen3\\_14b & 12.7 ± 0.6 & 52.0 ± 3.5 & 0.3 ± 0.6 & 12.0 ± 3.5 & 0.196 ± 0.003 & 0.974 ± 0.044 & 0.326 ± 0.002 & 0.497 [0.35, 0.61] \\
+ & qwen3\\_4b & 3.7 ± 1.2 & 7.7 ± 1.5 & 9.3 ± 1.2 & 56.3 ± 1.5 & 0.321 ± 0.044 & 0.282 ± 0.089 & 0.298 ± 0.064 & 0.425 [0.24, 0.58] \\
+\bottomrule
+\end{tabular}
+\end{table}

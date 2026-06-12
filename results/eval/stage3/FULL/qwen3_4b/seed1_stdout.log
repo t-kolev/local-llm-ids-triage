@@ -1,0 +1,17 @@
+Loaded raw alerts: 7491
+Loaded triage records: 77
+Joined triage records to alert rows: 77
+Loaded GT rows: 174347
+
+Alert-level confusion: TP=3 FP=7 FN=10 TN=57
+Precision=0.3000 Recall=0.2308 F1=0.2609 Accuracy=0.7792
+
+GT rows matched by any raw alert: 139
+GT rows matched by any triaged alert: 10
+GT rows matched by positive triaged alerts: 2
+GT rows matched by negative triaged alerts: 8
+GT rows missed by the agent among triaged alerts: 8
+
+Wrote alert details to: Eval/stage3/FULL/qwen3_4b/seed1_details.csv
+Wrote missed GT rows to: Eval/stage3/FULL/qwen3_4b/seed1_missed.csv
+Wrote summary JSON to: Eval/stage3/FULL/qwen3_4b/seed1_summary.json

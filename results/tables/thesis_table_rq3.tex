@@ -1,0 +1,21 @@
+\begin{table}[ht]
+\centering
+\caption{Stage 2 — RQ3 cross-model comparison under fixed configuration
+(v2 prompt, AUTO view, $T=0.3$, $n=3$ replicates per cell).
+Quality metrics are mean $\pm$ std across seeds; $\alpha$ values are point
+estimates with bootstrap 95\% CIs.}
+\label{tab:rq3}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Model & TP & FP & FN & TN & Precision & Recall & F1 & $\alpha_{sev}$ \\
+\midrule
+gemma4\\_e4b & 11.3 ± 1.2 & 26.3 ± 2.1 & 1.7 ± 1.2 & 37.7 ± 2.1 & 0.301 ± 0.007 & 0.872 ± 0.089 & 0.447 ± 0.019 & 0.705 [0.56, 0.80] \\
+qwen3\\_14b & 12.7 ± 0.6 & 52.0 ± 3.5 & 0.3 ± 0.6 & 12.0 ± 3.5 & 0.196 ± 0.003 & 0.974 ± 0.044 & 0.326 ± 0.002 & 0.497 [0.35, 0.61] \\
+qwen3\\_4b & 3.7 ± 1.2 & 7.7 ± 1.5 & 9.3 ± 1.2 & 56.3 ± 1.5 & 0.321 ± 0.044 & 0.282 ± 0.089 & 0.298 ± 0.064 & 0.425 [0.24, 0.58] \\
+gpt-oss\\_20b$^{\dagger}$ & 9.5 ± 0.7 & 26.5 ± 9.2 & 3.5 ± 0.7 & 37.5 ± 9.2 & 0.274 ± 0.084 & 0.731 ± 0.054 & 0.396 ± 0.097 & N/A \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize $^{\dagger}$ model added after the original evaluation.}
+\end{table}

@@ -1,0 +1,14 @@
+# Python 3.10+ required
+# Install with:  pip install -r requirements.txt
+#
+# The live triage path talks to Ollama over the standard-library `urllib`,
+# so no HTTP client library is required for the core pipeline.
+
+numpy>=2.0,<3
+pandas>=2.2,<4
+python-dotenv>=1.0,<2
+krippendorff>=0.8,<1     # inter-replicate agreement (alpha_analysis.py)
+
+# Optional — only needed by the archived/experimental scripts under archive/
+# (archive/triage_from_alert_cards.py, archive/triage_alerts_no_cluster.py):
+# requests>=2.31,<3

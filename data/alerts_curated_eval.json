@@ -1,0 +1,6901 @@
+[
+  {
+    "alert_id": "1768134862.5192107",
+    "wazuh_doc_id": "vF8MrZsBQ7T_Ag0l-JZ_",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:22.835000",
+    "event_timestamp": "2015-02-18 01:52:56.446711+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA SMB malformed response data",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 3303,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smb",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "149.171.126.19",
+      "src_port": 445,
+      "dest_ip": "175.45.176.2",
+      "dest_port": 10801,
+      "flow_id": "797987246301222.000000",
+      "flow": {
+        "start": "2015-02-18 01:52:41.909350+01:00",
+        "pkts_toserver": 30,
+        "pkts_toclient": 27,
+        "bytes_toserver": 4208,
+        "bytes_toclient": 4069
+      },
+      "pcap_cnt": 1782587
+    },
+    "ids_alert": {
+      "signature": "SURICATA SMB malformed response data",
+      "signature_id": 2225003,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": {
+      "dialect": "LANMAN2.1",
+      "command": "SMB1_COMMAND_TRANS",
+      "filename": null,
+      "status": "UNKNOWN_00_0000",
+      "status_code": "0x0000",
+      "tree_id": "0",
+      "session_id": "0",
+      "server_guid": null,
+      "client_dialects": [],
+      "fuid": null,
+      "smb_id": "8"
+    },
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134812.3796765",
+    "wazuh_doc_id": "JF8MrZsBQ7T_Ag0lKJPL",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:32.102000",
+    "event_timestamp": "2015-02-18 01:46:23.035486+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - ET CHAT IRC NICK command",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 2392,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "failed",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.2",
+      "src_port": 58442,
+      "dest_ip": "149.171.126.17",
+      "dest_port": 6667,
+      "flow_id": "1930376823808089.000000",
+      "flow": {
+        "start": "2015-02-18 01:46:21.827481+01:00",
+        "pkts_toserver": 11,
+        "pkts_toclient": 10,
+        "bytes_toserver": 980,
+        "bytes_toclient": 956
+      },
+      "pcap_cnt": 997950
+    },
+    "ids_alert": {
+      "signature": "ET CHAT IRC NICK command",
+      "signature_id": 2002024,
+      "rev": 19,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Misc activity",
+      "confidence": null,
+      "signature_severity": "[\"Informational\"]",
+      "tag": null,
+      "created_at": "[\"2010_07_30\"]",
+      "updated_at": "[\"2019_07_26\"]"
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": [
+        "is_proto_irc"
+      ]
+    }
+  },
+  {
+    "alert_id": "1768134777.752917",
+    "wazuh_doc_id": "rV8LrZsBQ7T_Ag0lo4sm",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:32:57.790000",
+    "event_timestamp": "2015-02-18 01:41:39.482807+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP request field missing colon",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 486,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.0",
+      "src_port": 39531,
+      "dest_ip": "149.171.126.10",
+      "dest_port": 80,
+      "flow_id": "522469345788598.000000",
+      "flow": {
+        "start": "2015-02-18 01:41:39.328374+01:00",
+        "pkts_toserver": 7,
+        "pkts_toclient": 4,
+        "bytes_toserver": 832,
+        "bytes_toclient": 246
+      },
+      "pcap_cnt": 450969
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP request field missing colon",
+      "signature_id": 2221002,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "jtnbviikpcvxaosxdk",
+      "url": "/index.php",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": "<<ScrIPt/b \"a='>'\" =\">'>\" ''\t>alert('wgiludsfpsnymhc')",
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 1,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134777.760753",
+    "wazuh_doc_id": "sl8LrZsBQ7T_Ag0lo4sm",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:32:57.964000",
+    "event_timestamp": "2015-02-18 01:41:40.849454+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - ET POLICY Outbound Multiple Non-SMTP Server Emails",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 491,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smtp",
+      "app_proto_ts": null,
+      "app_proto_tc": "failed",
+      "src_ip": "59.166.0.3",
+      "src_port": 27773,
+      "dest_ip": "149.171.126.5",
+      "dest_port": 25,
+      "flow_id": "1257634602985659.000000",
+      "flow": {
+        "start": "2015-02-18 01:41:40.829627+01:00",
+        "pkts_toserver": 31,
+        "pkts_toclient": 22,
+        "bytes_toserver": 15362,
+        "bytes_toclient": 2502
+      },
+      "pcap_cnt": 453241
+    },
+    "ids_alert": {
+      "signature": "ET POLICY Outbound Multiple Non-SMTP Server Emails",
+      "signature_id": 2000328,
+      "rev": 12,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Misc activity",
+      "confidence": "[\"High\"]",
+      "signature_severity": "[\"Informational\"]",
+      "tag": "[\"Description_Generated_By_Proofpoint_Nexus\"]",
+      "created_at": "[\"2010_07_30\"]",
+      "updated_at": "[\"2019_07_26\"]"
+    },
+    "http": null,
+    "smtp": {
+      "helo": "client-3ba60004.example.int",
+      "mail_from": "<sender@example.com>",
+      "rcpt_to": [
+        "<recipient@example.com>"
+      ],
+      "anomaly_count": null
+    },
+    "email": {
+      "from_addr": "<sender@example.com>",
+      "to_addrs": [
+        "<recipient@example.com>"
+      ],
+      "status": "HEADER_DONE",
+      "attachments": null
+    },
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134884.6669633",
+    "wazuh_doc_id": "L18NrZsBQ7T_Ag0lP5rp",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:44.459000",
+    "event_timestamp": "2015-02-18 01:55:57.980024+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA STREAM ESTABLISHED packet out of window",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 4178,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smtp",
+      "app_proto_ts": null,
+      "app_proto_tc": "failed",
+      "src_ip": "175.45.176.0",
+      "src_port": 51774,
+      "dest_ip": "149.171.126.17",
+      "dest_port": 25,
+      "flow_id": "1277477403124510.000000",
+      "flow": {
+        "start": "2015-02-18 01:54:42.156446+01:00",
+        "pkts_toserver": 4620,
+        "pkts_toclient": 786,
+        "bytes_toserver": 6302615,
+        "bytes_toclient": 47050
+      },
+      "pcap_cnt": 2212713
+    },
+    "ids_alert": {
+      "signature": "SURICATA STREAM ESTABLISHED packet out of window",
+      "signature_id": 2210020,
+      "rev": 2,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": {
+      "helo": "pvzwdvGqIMyGxXKl",
+      "mail_from": "qb8rxsYJYvpXkUKUFno@pvzwdvGqIMyGxXKl.us",
+      "rcpt_to": [
+        "fUKTRrmyBh@MnSDZFvOGmVvZnRtXpzWgZWYmqdO.us"
+      ],
+      "anomaly_count": null
+    },
+    "email": {
+      "from_addr": "idB2OL7L2Udts6muc0FnKCh6MTi8Bi8@pvzwdvGqIMyGxXKl.com",
+      "to_addrs": [
+        "Ed8xbyR@MnSDZFvOGmVvZnRtXpzWgZWYmqdO.com"
+      ],
+      "status": "BODY_STARTED",
+      "attachments": null
+    },
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134841.4615065",
+    "wazuh_doc_id": "P18MrZsBQ7T_Ag0lmpVS",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:01.117000",
+    "event_timestamp": "2015-02-18 01:50:14.535087+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP Host header invalid",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 2929,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.1",
+      "src_port": 19315,
+      "dest_ip": "149.171.126.10",
+      "dest_port": 80,
+      "flow_id": "1911088140890398.000000",
+      "flow": {
+        "start": "2015-02-18 01:50:13.831774+01:00",
+        "pkts_toserver": 9,
+        "pkts_toclient": 6,
+        "bytes_toserver": 684,
+        "bytes_toclient": 364
+      },
+      "pcap_cnt": 1438720
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP Host header invalid",
+      "signature_id": 2221028,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "http",
+      "url": "/",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": null,
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 1,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134841.4612783",
+    "wazuh_doc_id": "Pl8MrZsBQ7T_Ag0lmpVS",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:01.106000",
+    "event_timestamp": "2015-02-18 01:50:14.148661+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - ET POLICY Outbound Multiple Non-SMTP Server Emails",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 2928,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smtp",
+      "app_proto_ts": null,
+      "app_proto_tc": "failed",
+      "src_ip": "59.166.0.2",
+      "src_port": 11784,
+      "dest_ip": "149.171.126.8",
+      "dest_port": 25,
+      "flow_id": "1134759917262581.000000",
+      "flow": {
+        "start": "2015-02-18 01:50:14.136949+01:00",
+        "pkts_toserver": 31,
+        "pkts_toclient": 22,
+        "bytes_toserver": 15362,
+        "bytes_toclient": 2502
+      },
+      "pcap_cnt": 1437896
+    },
+    "ids_alert": {
+      "signature": "ET POLICY Outbound Multiple Non-SMTP Server Emails",
+      "signature_id": 2000328,
+      "rev": 12,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Misc activity",
+      "confidence": "[\"High\"]",
+      "signature_severity": "[\"Informational\"]",
+      "tag": "[\"Description_Generated_By_Proofpoint_Nexus\"]",
+      "created_at": "[\"2010_07_30\"]",
+      "updated_at": "[\"2019_07_26\"]"
+    },
+    "http": null,
+    "smtp": {
+      "helo": "client-3ba60000.example.int",
+      "mail_from": "<sender@example.com>",
+      "rcpt_to": [
+        "<recipient@example.com>"
+      ],
+      "anomaly_count": null
+    },
+    "email": {
+      "from_addr": "<sender@example.com>",
+      "to_addrs": [
+        "<recipient@example.com>"
+      ],
+      "status": "HEADER_DONE",
+      "attachments": null
+    },
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134908.9543090",
+    "wazuh_doc_id": "8F8NrZsBQ7T_Ag0loZ-A",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:35:08.761000",
+    "event_timestamp": "2015-02-18 01:59:41.802895+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA SMB file overlap",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 5642,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smb",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "149.171.126.19",
+      "src_port": 445,
+      "dest_ip": "175.45.176.1",
+      "dest_port": 1949,
+      "flow_id": "263530133277071.000000",
+      "flow": {
+        "start": "2015-02-18 01:59:39.280975+01:00",
+        "pkts_toserver": 24,
+        "pkts_toclient": 29,
+        "bytes_toserver": 3838,
+        "bytes_toclient": 22192
+      },
+      "pcap_cnt": 2712822
+    },
+    "ids_alert": {
+      "signature": "SURICATA SMB file overlap",
+      "signature_id": 2225006,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": {
+      "dialect": "LANMAN2.1",
+      "command": "SMB1_COMMAND_READ_ANDX",
+      "filename": "\\H5cCI1vx\\z5USgUA3.dll",
+      "status": null,
+      "status_code": null,
+      "tree_id": "0",
+      "session_id": "0",
+      "server_guid": null,
+      "client_dialects": [],
+      "fuid": "4001",
+      "smb_id": "8"
+    },
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134950.12358630",
+    "wazuh_doc_id": "418OrZsBQ7T_Ag0lQ6YF",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:35:50.051000",
+    "event_timestamp": "2015-02-18 02:05:40.080666+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP request buffer too long",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 7412,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.0",
+      "src_port": 5644,
+      "dest_ip": "149.171.126.19",
+      "dest_port": 9999,
+      "flow_id": "1058275200308801.000000",
+      "flow": {
+        "start": "2015-02-18 02:05:39.759361+01:00",
+        "pkts_toserver": 39,
+        "pkts_toclient": 8,
+        "bytes_toserver": 44072,
+        "bytes_toclient": 482
+      },
+      "pcap_cnt": 3431148
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP request buffer too long",
+      "signature_id": 2221018,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134892.9223016",
+    "wazuh_doc_id": "G18NrZsBQ7T_Ag0lXp_v",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:52.104000",
+    "event_timestamp": "2015-02-18 01:56:50.563396+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA TLS handshake invalid length",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 5434,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "tls",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "149.171.126.17",
+      "src_port": 443,
+      "dest_ip": "175.45.176.1",
+      "dest_port": 1545,
+      "flow_id": "917984353837792.000000",
+      "flow": {
+        "start": "2015-02-18 01:56:49.582368+01:00",
+        "pkts_toserver": 12,
+        "pkts_toclient": 7,
+        "bytes_toserver": 3596,
+        "bytes_toclient": 2318
+      },
+      "pcap_cnt": 2321380
+    },
+    "ids_alert": {
+      "signature": "SURICATA TLS handshake invalid length",
+      "signature_id": 2230019,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": {
+      "version": "TLSv1",
+      "subject": "CN=Common name, OU=Org unit, O=Org, L=City, ST=State, C=US",
+      "issuer_dn": "C=AU, ST=Some-State, O=Internet Widgits Pty Ltd",
+      "serial": "01",
+      "not_before": "2007-09-18T19:19:42",
+      "not_after": "2008-09-17T19:19:42",
+      "fingerprint": "5c:bb:b1:52:b7:a5:e5:7a:dd:50:23:95:51:77:39:08:16:3c:53:44",
+      "ja3_string": "769,57-56-53-22-19-10-51-50-47-102-5-4-99-98-97-21-18-9-101-100-96-20-17-8-6-3,,,",
+      "ja3_hash": "adf55f61efe61bf8f83857927f1fd6ad",
+      "ja3s_string": "769,4,",
+      "ja3s_hash": "53611273a714cb4789c8222932efd5a7",
+      "anomaly_count": 2
+    },
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134835.4450400",
+    "wazuh_doc_id": "018MrZsBQ7T_Ag0lgpTb",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:55.096000",
+    "event_timestamp": "2015-02-18 01:49:27.338450+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA Applayer Detect protocol only one direction",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 2821,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "imap",
+      "app_proto_ts": null,
+      "app_proto_tc": "failed",
+      "src_ip": "149.171.126.7",
+      "src_port": 143,
+      "dest_ip": "59.166.0.6",
+      "dest_port": 55648,
+      "flow_id": "361017260843406.000000",
+      "flow": {
+        "start": "2015-02-18 01:49:27.336270+01:00",
+        "pkts_toserver": 8,
+        "pkts_toclient": 5,
+        "bytes_toserver": 580,
+        "bytes_toclient": 672
+      },
+      "pcap_cnt": 1352244
+    },
+    "ids_alert": {
+      "signature": "SURICATA Applayer Detect protocol only one direction",
+      "signature_id": 2260002,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134850.4890317",
+    "wazuh_doc_id": "818MrZsBQ7T_Ag0lvZWr",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:10.721000",
+    "event_timestamp": "2015-02-18 01:51:27.288672+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - ET POLICY Outbound Multiple Non-SMTP Server Emails",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 3108,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smtp",
+      "app_proto_ts": null,
+      "app_proto_tc": "failed",
+      "src_ip": "59.166.0.6",
+      "src_port": 46551,
+      "dest_ip": "149.171.126.2",
+      "dest_port": 25,
+      "flow_id": "1056501322916967.000000",
+      "flow": {
+        "start": "2015-02-18 01:51:26.762983+01:00",
+        "pkts_toserver": 27,
+        "pkts_toclient": 22,
+        "bytes_toserver": 9298,
+        "bytes_toclient": 2502
+      },
+      "pcap_cnt": 1598259
+    },
+    "ids_alert": {
+      "signature": "ET POLICY Outbound Multiple Non-SMTP Server Emails",
+      "signature_id": 2000328,
+      "rev": 12,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Misc activity",
+      "confidence": "[\"High\"]",
+      "signature_severity": "[\"Informational\"]",
+      "tag": "[\"Description_Generated_By_Proofpoint_Nexus\"]",
+      "created_at": "[\"2010_07_30\"]",
+      "updated_at": "[\"2019_07_26\"]"
+    },
+    "http": null,
+    "smtp": {
+      "helo": "client-3ba60000.example.int",
+      "mail_from": "<sender@example.com>",
+      "rcpt_to": [
+        "<recipient@example.com>"
+      ],
+      "anomaly_count": null
+    },
+    "email": {
+      "from_addr": "<sender@example.com>",
+      "to_addrs": [
+        "<recipient@example.com>"
+      ],
+      "status": "HEADER_DONE",
+      "attachments": null
+    },
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134789.1073572",
+    "wazuh_doc_id": "fl8LrZsBQ7T_Ag0lzow-",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:09.090000",
+    "event_timestamp": "2015-02-18 01:43:10.453914+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - ET SHELLCODE Rothenburg Shellcode",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 695,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "149.171.126.17",
+      "src_port": 80,
+      "dest_ip": "175.45.176.0",
+      "dest_port": 50295,
+      "flow_id": "1600626402191115.000000",
+      "flow": {
+        "start": "2015-02-18 01:43:10.255755+01:00",
+        "pkts_toserver": 10,
+        "pkts_toclient": 23,
+        "bytes_toserver": 944,
+        "bytes_toclient": 28554
+      },
+      "pcap_cnt": 624212
+    },
+    "ids_alert": {
+      "signature": "ET SHELLCODE Rothenburg Shellcode",
+      "signature_id": 2009247,
+      "rev": 3,
+      "gid": 1,
+      "severity": 1,
+      "action": "allowed",
+      "category": "Executable code was detected",
+      "confidence": "[\"High\"]",
+      "signature_severity": "[\"Major\"]",
+      "tag": "[\"Description_Generated_By_Proofpoint_Nexus\"]",
+      "created_at": "[\"2010_07_30\"]",
+      "updated_at": "[\"2019_07_26\"]"
+    },
+    "http": {
+      "hostname": "pmeqngtbav",
+      "url": "/zGlijkcszy.wmf",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": 200,
+      "length": 13390,
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)",
+      "content_type": "text/plain",
+      "http_port": null,
+      "anomaly_count": null,
+      "files": "[{\"filename\":\"/zGlijkcszy.wmf\",\"size\":13390,\"stored\":false,\"state\":\"CLOSED\",\"tx_id\":0,\"gaps\":false,\"sid\":[]}]"
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134792.1171835",
+    "wazuh_doc_id": "vl8LrZsBQ7T_Ag0l2owE",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:12.297000",
+    "event_timestamp": "2015-02-18 01:43:36.935060+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP URI terminated by non-compliant character",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 759,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "59.166.0.8",
+      "src_port": 10823,
+      "dest_ip": "149.171.126.1",
+      "dest_port": 80,
+      "flow_id": "1466863942383169.000000",
+      "flow": {
+        "start": "2015-02-18 01:43:36.931393+01:00",
+        "pkts_toserver": 7,
+        "pkts_toclient": 8,
+        "bytes_toserver": 1118,
+        "bytes_toclient": 846
+      },
+      "pcap_cnt": 672012
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP URI terminated by non-compliant character",
+      "signature_id": 2221029,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "tracker",
+      "url": "/announce?peer_id=T08602---P",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": null,
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 1,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134950.12367564",
+    "wazuh_doc_id": "6V8OrZsBQ7T_Ag0lRqbq",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:35:50.519000",
+    "event_timestamp": "2015-02-18 02:05:46.021954+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP request field missing colon",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 7418,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.1",
+      "src_port": 39636,
+      "dest_ip": "149.171.126.11",
+      "dest_port": 80,
+      "flow_id": "381667527705994.000000",
+      "flow": {
+        "start": "2015-02-18 02:05:45.804234+01:00",
+        "pkts_toserver": 9,
+        "pkts_toclient": 6,
+        "bytes_toserver": 1010,
+        "bytes_toclient": 364
+      },
+      "pcap_cnt": 3440064
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP request field missing colon",
+      "signature_id": 2221002,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "plzb",
+      "url": "/wordpress/?\"></form><<BoDY/0.ba\"s='TrC2S'\"",
+      "method": "GET",
+      "protocol": "=\"TrC2S'TrC2S\" ''/1h onLoAd \t=alert(/dkrnjbbpnnss/)",
+      "status": null,
+      "length": 0,
+      "user_agent": "Cricket-A410/1.0 Polaris/v6.17",
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 1,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134835.4460939",
+    "wazuh_doc_id": "2l8MrZsBQ7T_Ag0lgpTb",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:55.566000",
+    "event_timestamp": "2015-02-18 01:49:31.199134+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP missing Host header",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 2828,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.2",
+      "src_port": 16492,
+      "dest_ip": "149.171.126.12",
+      "dest_port": 80,
+      "flow_id": "300187639165075.000000",
+      "flow": {
+        "start": "2015-02-18 01:49:29.798867+01:00",
+        "pkts_toserver": 7,
+        "pkts_toclient": 6,
+        "bytes_toserver": 1391,
+        "bytes_toclient": 1194
+      },
+      "pcap_cnt": 1358950
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP missing Host header",
+      "signature_id": 2221014,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": null,
+      "url": "/cbmui/en_US/themes/excel/index.htm",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": 200,
+      "length": 185,
+      "user_agent": "Mozilla/5.0 (Windows NT 6.1; Win64; x64; rv:25.0) Gecko/20100101 Firefox/25.0",
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 1,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134806.3633059",
+    "wazuh_doc_id": "uF8MrZsBQ7T_Ag0lE5LC",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:26.656000",
+    "event_timestamp": "2015-02-18 01:45:16.842797+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA STREAM FIN invalid ack",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 2285,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "59.166.0.2",
+      "src_port": 46878,
+      "dest_ip": "149.171.126.3",
+      "dest_port": 80,
+      "flow_id": "110809629532371.000000",
+      "flow": {
+        "start": "2015-02-18 01:45:15.532691+01:00",
+        "pkts_toserver": 293,
+        "pkts_toclient": 744,
+        "bytes_toserver": 20406,
+        "bytes_toclient": 1099690
+      },
+      "pcap_cnt": 869542
+    },
+    "ids_alert": {
+      "signature": "SURICATA STREAM FIN invalid ack",
+      "signature_id": 2210030,
+      "rev": 2,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "server-95ab7e05.example.int",
+      "url": "/video.fli",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": "Client Agent",
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": null,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134835.4464225",
+    "wazuh_doc_id": "3F8MrZsBQ7T_Ag0lgpTb",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:55.589000",
+    "event_timestamp": "2015-02-18 01:49:31.328138+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP missing Host header",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 2830,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.2",
+      "src_port": 16492,
+      "dest_ip": "149.171.126.12",
+      "dest_port": 80,
+      "flow_id": "300187639165075.000000",
+      "flow": {
+        "start": "2015-02-18 01:49:29.798867+01:00",
+        "pkts_toserver": 9,
+        "pkts_toclient": 8,
+        "bytes_toserver": 2152,
+        "bytes_toclient": 1312
+      },
+      "pcap_cnt": 1359024
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP missing Host header",
+      "signature_id": 2221014,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": null,
+      "url": "/cbmui/ImageUploadServlet",
+      "method": "POST",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": "Mozilla/5.0 (Windows NT 6.1; Win64; x64; rv:25.0) Gecko/20100101 Firefox/25.0",
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 2,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134754.8663",
+    "wazuh_doc_id": "yl8LrZsBQ7T_Ag0lZImJ",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:32:34.531000",
+    "event_timestamp": "2015-02-18 01:23:34.846556+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP invalid response chunk len",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 3,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "149.171.126.18",
+      "src_port": 80,
+      "dest_ip": "175.45.176.1",
+      "dest_port": 4657,
+      "flow_id": "422400831714603.000000",
+      "flow": {
+        "start": "2015-02-18 01:23:34.521515+01:00",
+        "pkts_toserver": 8,
+        "pkts_toclient": 5,
+        "bytes_toserver": 902,
+        "bytes_toclient": 1050
+      },
+      "pcap_cnt": 413
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP invalid response chunk len",
+      "signature_id": 2221004,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "amppxfjtbzqzdtyhhslvitnphyiul",
+      "url": "/oKmwKoVbq",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": 200,
+      "length": 128,
+      "user_agent": "Mozilla/4.0 (compatible; Windows-Media-Player/9.00.00.450; Windows NT 5.1)",
+      "content_type": "text/html",
+      "http_port": null,
+      "anomaly_count": 1,
+      "files": "[{\"filename\":\"/oKmwKoVbq\",\"size\":113,\"stored\":false,\"state\":\"UNKNOWN\",\"tx_id\":0,\"gaps\":false,\"sid\":[]}]"
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134954.12464797",
+    "wazuh_doc_id": "KV8OrZsBQ7T_Ag0lUqes",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:35:54.164000",
+    "event_timestamp": "2015-02-18 02:06:16.775247+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - ET POLICY Outbound Multiple Non-SMTP Server Emails",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 7482,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smtp",
+      "app_proto_ts": null,
+      "app_proto_tc": "failed",
+      "src_ip": "59.166.0.4",
+      "src_port": 24573,
+      "dest_ip": "149.171.126.8",
+      "dest_port": 25,
+      "flow_id": "69870083960098.000000",
+      "flow": {
+        "start": "2015-02-18 02:06:16.650530+01:00",
+        "pkts_toserver": 27,
+        "pkts_toclient": 22,
+        "bytes_toserver": 9298,
+        "bytes_toclient": 2502
+      },
+      "pcap_cnt": 3504542
+    },
+    "ids_alert": {
+      "signature": "ET POLICY Outbound Multiple Non-SMTP Server Emails",
+      "signature_id": 2000328,
+      "rev": 12,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Misc activity",
+      "confidence": "[\"High\"]",
+      "signature_severity": "[\"Informational\"]",
+      "tag": "[\"Description_Generated_By_Proofpoint_Nexus\"]",
+      "created_at": "[\"2010_07_30\"]",
+      "updated_at": "[\"2019_07_26\"]"
+    },
+    "http": null,
+    "smtp": {
+      "helo": "client-3ba60006.example.int",
+      "mail_from": "<sender@example.com>",
+      "rcpt_to": [
+        "<recipient@example.com>"
+      ],
+      "anomaly_count": null
+    },
+    "email": {
+      "from_addr": "<sender@example.com>",
+      "to_addrs": [
+        "<recipient@example.com>"
+      ],
+      "status": "HEADER_DONE",
+      "attachments": null
+    },
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134800.1394510",
+    "wazuh_doc_id": "UF8MrZsBQ7T_Ag0lB41I",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:20.040000",
+    "event_timestamp": "2015-02-18 01:44:45.948896+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - GPL TFTP GET passwd",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 902,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "UDP",
+      "app_proto": "tftp",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.3",
+      "src_port": 32947,
+      "dest_ip": "149.171.126.10",
+      "dest_port": 69,
+      "flow_id": "1218159570680480.000000",
+      "flow": {
+        "start": "2015-02-18 01:44:45.948896+01:00",
+        "pkts_toserver": 1,
+        "pkts_toclient": 0,
+        "bytes_toserver": 62,
+        "bytes_toclient": 0
+      },
+      "pcap_cnt": 806732
+    },
+    "ids_alert": {
+      "signature": "GPL TFTP GET passwd",
+      "signature_id": 2101443,
+      "rev": 5,
+      "gid": 1,
+      "severity": 1,
+      "action": "allowed",
+      "category": "Successful Administrator Privilege Gain",
+      "confidence": null,
+      "signature_severity": "[\"Informational\"]",
+      "tag": null,
+      "created_at": "[\"2010_09_23\"]",
+      "updated_at": "[\"2019_07_26\"]"
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134802.1455278",
+    "wazuh_doc_id": "eF8MrZsBQ7T_Ag0lCo1b",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:22.054000",
+    "event_timestamp": "2015-02-18 01:45:02.936253+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP URI terminated by non-compliant character",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 941,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "59.166.0.7",
+      "src_port": 43681,
+      "dest_ip": "149.171.126.2",
+      "dest_port": 80,
+      "flow_id": "1483287902960293.000000",
+      "flow": {
+        "start": "2015-02-18 01:45:02.932517+01:00",
+        "pkts_toserver": 7,
+        "pkts_toclient": 8,
+        "bytes_toserver": 1118,
+        "bytes_toclient": 846
+      },
+      "pcap_cnt": 842040
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP URI terminated by non-compliant character",
+      "signature_id": 2221029,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "tracker",
+      "url": "/announce?peer_id=T08602---P",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": null,
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 1,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134882.6217176",
+    "wazuh_doc_id": "SV8NrZsBQ7T_Ag0lO5lW",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:42.025000",
+    "event_timestamp": "2015-02-18 01:55:45.176446+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA FRAG IPv4 Packet size too large",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 3949,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "UDP",
+      "app_proto": null,
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.1",
+      "src_port": 0,
+      "dest_ip": "149.171.126.19",
+      "dest_port": 0,
+      "flow_id": null,
+      "flow": null,
+      "pcap_cnt": 2175217
+    },
+    "ids_alert": {
+      "signature": "SURICATA FRAG IPv4 Packet size too large",
+      "signature_id": 2200069,
+      "rev": 3,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134944.10673192",
+    "wazuh_doc_id": "0V8OrZsBQ7T_Ag0lK6Kg",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:35:44.068000",
+    "event_timestamp": "2015-02-18 02:04:21.615664+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA STREAM ESTABLISHED invalid ack",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 6371,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "59.166.0.9",
+      "src_port": 61332,
+      "dest_ip": "149.171.126.5",
+      "dest_port": 80,
+      "flow_id": "1359842028904453.000000",
+      "flow": {
+        "start": "2015-02-18 02:04:21.548869+01:00",
+        "pkts_toserver": 28,
+        "pkts_toclient": 66,
+        "bytes_toserver": 2386,
+        "bytes_toclient": 94272
+      },
+      "pcap_cnt": 3295275
+    },
+    "ids_alert": {
+      "signature": "SURICATA STREAM ESTABLISHED invalid ack",
+      "signature_id": 2210029,
+      "rev": 2,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "server-95ab7e01.example.int",
+      "url": "/video.fli",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": "Client Agent",
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": null,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134848.4816459",
+    "wazuh_doc_id": "wl8MrZsBQ7T_Ag0ltZXG",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:08.010000",
+    "event_timestamp": "2015-02-18 01:51:07.145073+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA SMB file overlap",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 3060,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smb",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "149.171.126.15",
+      "src_port": 445,
+      "dest_ip": "175.45.176.0",
+      "dest_port": 11063,
+      "flow_id": "640769961984880.000000",
+      "flow": {
+        "start": "2015-02-18 01:51:03.492400+01:00",
+        "pkts_toserver": 20,
+        "pkts_toclient": 19,
+        "bytes_toserver": 3600,
+        "bytes_toclient": 3143
+      },
+      "pcap_cnt": 1558737
+    },
+    "ids_alert": {
+      "signature": "SURICATA SMB file overlap",
+      "signature_id": 2225006,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": {
+      "dialect": "LANMAN2.1",
+      "command": "SMB1_COMMAND_READ_ANDX",
+      "filename": "\\browser",
+      "status": null,
+      "status_code": null,
+      "tree_id": "0",
+      "session_id": "0",
+      "server_guid": null,
+      "client_dialects": [],
+      "fuid": "4000",
+      "smb_id": "7"
+    },
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134882.6218093",
+    "wazuh_doc_id": "Sl8NrZsBQ7T_Ag0lO5lW",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:42.027000",
+    "event_timestamp": "2015-02-18 01:55:45.176451+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA FRAG IPv4 Packet size too large",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 3950,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "UDP",
+      "app_proto": null,
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.1",
+      "src_port": 0,
+      "dest_ip": "149.171.126.19",
+      "dest_port": 0,
+      "flow_id": null,
+      "flow": null,
+      "pcap_cnt": 2175218
+    },
+    "ids_alert": {
+      "signature": "SURICATA FRAG IPv4 Packet size too large",
+      "signature_id": 2200069,
+      "rev": 3,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134953.12443539",
+    "wazuh_doc_id": "G18OrZsBQ7T_Ag0lTqfB",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:35:53.480000",
+    "event_timestamp": "2015-02-18 02:06:10.651082+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA TLS certificate invalid subject",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 7468,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "tls",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "149.171.126.18",
+      "src_port": 443,
+      "dest_ip": "175.45.176.1",
+      "dest_port": 28010,
+      "flow_id": "2004211684518671.000000",
+      "flow": {
+        "start": "2015-02-18 02:06:10.437007+01:00",
+        "pkts_toserver": 8,
+        "pkts_toclient": 5,
+        "bytes_toserver": 618,
+        "bytes_toclient": 1716
+      },
+      "pcap_cnt": 3489304
+    },
+    "ids_alert": {
+      "signature": "SURICATA TLS certificate invalid subject",
+      "signature_id": 2230028,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": {
+      "version": "SSLv3",
+      "subject": null,
+      "issuer_dn": null,
+      "serial": null,
+      "not_before": null,
+      "not_after": null,
+      "fingerprint": null,
+      "ja3_string": null,
+      "ja3_hash": null,
+      "ja3s_string": "768,4,",
+      "ja3s_hash": "1f8f5a3d2fd435e36084db890693eafd",
+      "anomaly_count": 1
+    },
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134800.1395993",
+    "wazuh_doc_id": "UV8MrZsBQ7T_Ag0lB41I",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:20.044000",
+    "event_timestamp": "2015-02-18 01:44:45.948906+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - GPL TFTP GET passwd",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 903,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "UDP",
+      "app_proto": "tftp",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.3",
+      "src_port": 32947,
+      "dest_ip": "149.171.126.10",
+      "dest_port": 69,
+      "flow_id": "1218159570680480.000000",
+      "flow": {
+        "start": "2015-02-18 01:44:45.948896+01:00",
+        "pkts_toserver": 2,
+        "pkts_toclient": 0,
+        "bytes_toserver": 124,
+        "bytes_toclient": 0
+      },
+      "pcap_cnt": 806733
+    },
+    "ids_alert": {
+      "signature": "GPL TFTP GET passwd",
+      "signature_id": 2101443,
+      "rev": 5,
+      "gid": 1,
+      "severity": 1,
+      "action": "allowed",
+      "category": "Successful Administrator Privilege Gain",
+      "confidence": null,
+      "signature_severity": "[\"Informational\"]",
+      "tag": null,
+      "created_at": "[\"2010_09_23\"]",
+      "updated_at": "[\"2019_07_26\"]"
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134803.1490180",
+    "wazuh_doc_id": "j18MrZsBQ7T_Ag0lCo1b",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:23.053000",
+    "event_timestamp": "2015-02-18 01:45:10.098143+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP missing Host header",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 964,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.0",
+      "src_port": 52299,
+      "dest_ip": "149.171.126.12",
+      "dest_port": 80,
+      "flow_id": "589543863863559.000000",
+      "flow": {
+        "start": "2015-02-18 01:45:09.051463+01:00",
+        "pkts_toserver": 7,
+        "pkts_toclient": 4,
+        "bytes_toserver": 2610,
+        "bytes_toclient": 942
+      },
+      "pcap_cnt": 854030
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP missing Host header",
+      "signature_id": 2221014,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": null,
+      "url": "/OvCgi/webappmon.exe?app=natping&ins=nowait&act=natping&sel=149.171.126.12&cache=ITlyvrqaxIUYvNrlwEPzGNnVvKNkcnwXRGnwtEBJOxWlyPehhngBoubnysJzylspLVPdojSpVFhjfSgYCLIpLoezFyQccezKDsbAljpOWEEvcoGtLlbTfgNpWkmcNmSkPbbmIPuCIHbokEyjRnWSStkFZWVAOrydkdeleZMrqWXIOtvkkBVpSzDMihAquiTKHFxOdVMEabRSpssEOsWKtXwbcnQRsWXnxeVhrjWtsvzkRIxKzfQorVYyPRddmqlfacAKMPGPqgZkroCsYUHHfoDWlIAREQPJmIzoKFEZUUqUZQGBRrljYAdUCQBbOJMuvEfKzhAxgAGJwNDugGvkgkbxgQgwgWWsbSvbDIZVixlcOaCbTsqlBgXUvdbGOeCPFcfRRuEsQNeLfSKSkrHXKORjsoCegTulttYZbomptGiBNNeZTqvuwwtSPPUguqKqtCOMLjxRweRhCrXdcuaEiejTsHGLPxsXxKubEYlztaBFWThsKBTvRcgnrlxXIxhJOZcYWlTXAfALBqGboPXFNXgnZpMtAMziYNOFSrrXUzkNfoMjelKSNfzJiaeDfUwkWfGPlvRwCzgAdqDXhGVNHRUAyEAlipfQztbbfktPlNSjmKASermWcEjWvAJCQGmuPOTKwVfQeBwzDodhbdXLCTjplkfvMxoVQVSikKVsXEvPaBupdCsaUjesKHvGnQlsXEdMSuoOyUgQNWUDbNDKuinPmFLiLItLOdnREASzuinzjoWKQJYgHGfPDeIpYaNBhnHTenWsiYrMxDWdqDFavokcOHVmqsJkDFjvZvfSReERXoHaDezcQgIsaqRhrUiAyhhfGUtXNibCLlEtHdSuAtqKsAyXnDdxYHSeIJGXJwVxnHNeEZMXHbESZBTuyXErdwXZpWVjnWrkyASwFrXWmdsFkyDqMiRyWIrehOgArmmosACnYiRJcxohPYioNbxLwKmgYqaK",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": null,
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 1,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134755.51018",
+    "wazuh_doc_id": "5F8LrZsBQ7T_Ag0lZImJ",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:32:35.099000",
+    "event_timestamp": "2015-02-18 01:37:42.318739+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - ET SHELLCODE Rothenburg Shellcode",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 29,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "149.171.126.14",
+      "src_port": 80,
+      "dest_ip": "175.45.176.0",
+      "dest_port": 25947,
+      "flow_id": "1825755681420319.000000",
+      "flow": {
+        "start": "2015-02-18 01:37:42.095263+01:00",
+        "pkts_toserver": 10,
+        "pkts_toclient": 21,
+        "bytes_toserver": 934,
+        "bytes_toclient": 25706
+      },
+      "pcap_cnt": 4565
+    },
+    "ids_alert": {
+      "signature": "ET SHELLCODE Rothenburg Shellcode",
+      "signature_id": 2009247,
+      "rev": 3,
+      "gid": 1,
+      "severity": 1,
+      "action": "allowed",
+      "category": "Executable code was detected",
+      "confidence": "[\"High\"]",
+      "signature_severity": "[\"Major\"]",
+      "tag": "[\"Description_Generated_By_Proofpoint_Nexus\"]",
+      "created_at": "[\"2010_07_30\"]",
+      "updated_at": "[\"2019_07_26\"]"
+    },
+    "http": {
+      "hostname": "ocfjc",
+      "url": "/FYlsdIoMyz.wmf",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": 200,
+      "length": 12026,
+      "user_agent": "Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)",
+      "content_type": "text/plain",
+      "http_port": null,
+      "anomaly_count": null,
+      "files": "[{\"filename\":\"/FYlsdIoMyz.wmf\",\"size\":12026,\"stored\":false,\"state\":\"CLOSED\",\"tx_id\":0,\"gaps\":false,\"sid\":[]}]"
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134834.4436433",
+    "wazuh_doc_id": "yl8MrZsBQ7T_Ag0lfpT0",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:54.717000",
+    "event_timestamp": "2015-02-18 01:49:23.742537+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP request buffer too long",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 2812,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.1",
+      "src_port": 45348,
+      "dest_ip": "149.171.126.19",
+      "dest_port": 8028,
+      "flow_id": "605194741238432.000000",
+      "flow": {
+        "start": "2015-02-18 01:49:22.412320+01:00",
+        "pkts_toserver": 53,
+        "pkts_toclient": 10,
+        "bytes_toserver": 69353,
+        "bytes_toclient": 600
+      },
+      "pcap_cnt": 1344852
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP request buffer too long",
+      "signature_id": 2221018,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134769.475072",
+    "wazuh_doc_id": "9l8LrZsBQ7T_Ag0lf4ra",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:32:49.132000",
+    "event_timestamp": "2015-02-18 01:40:23.191688+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA TLS overflow heartbeat encountered, possible exploit attempt (heartbleed)",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 303,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "tls",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.2",
+      "src_port": 30758,
+      "dest_ip": "149.171.126.11",
+      "dest_port": 443,
+      "flow_id": "1419666534041905.000000",
+      "flow": {
+        "start": "2015-02-18 01:40:22.788785+01:00",
+        "pkts_toserver": 7,
+        "pkts_toclient": 6,
+        "bytes_toserver": 1382,
+        "bytes_toclient": 4624
+      },
+      "pcap_cnt": 311105
+    },
+    "ids_alert": {
+      "signature": "SURICATA TLS overflow heartbeat encountered, possible exploit attempt (heartbleed)",
+      "signature_id": 2230012,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": {
+      "version": "UNDETERMINED",
+      "subject": null,
+      "issuer_dn": null,
+      "serial": null,
+      "not_before": null,
+      "not_after": null,
+      "fingerprint": null,
+      "ja3_string": "769,11-9-3-15-17-19-21-8-27-10-1-13-4-14-0-7-23-25-22-5-18-2-12-24-6-16-26-20,,,",
+      "ja3_hash": "67929fae5b5fd4a05f9e5e7e7fed6986",
+      "ja3s_string": null,
+      "ja3s_hash": null,
+      "anomaly_count": 2
+    },
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134883.6274083",
+    "wazuh_doc_id": "bF8NrZsBQ7T_Ag0lP5lK",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:43.703000",
+    "event_timestamp": "2015-02-18 01:55:55.211771+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA STREAM FIN invalid ack",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 3983,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "failed",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "59.166.0.6",
+      "src_port": 56108,
+      "dest_ip": "149.171.126.6",
+      "dest_port": 62265,
+      "flow_id": "1713274854530379.000000",
+      "flow": {
+        "start": "2015-02-18 01:55:55.089419+01:00",
+        "pkts_toserver": 17,
+        "pkts_toclient": 22,
+        "bytes_toserver": 1514,
+        "bytes_toclient": 7126
+      },
+      "pcap_cnt": 2205302
+    },
+    "ids_alert": {
+      "signature": "SURICATA STREAM FIN invalid ack",
+      "signature_id": 2210030,
+      "rev": 2,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134754.15985",
+    "wazuh_doc_id": "zl8LrZsBQ7T_Ag0lZImJ",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:32:34.657000",
+    "event_timestamp": "2015-02-18 01:24:05.509039+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA SMB file overlap",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 7,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smb",
+      "app_proto_ts": "failed",
+      "app_proto_tc": null,
+      "src_ip": "149.171.126.16",
+      "src_port": 139,
+      "dest_ip": "175.45.176.2",
+      "dest_port": 6621,
+      "flow_id": "1504685347628673.000000",
+      "flow": {
+        "start": "2015-02-18 01:24:04.124545+01:00",
+        "pkts_toserver": 22,
+        "pkts_toclient": 21,
+        "bytes_toserver": 4134,
+        "bytes_toclient": 3327
+      },
+      "pcap_cnt": 1095
+    },
+    "ids_alert": {
+      "signature": "SURICATA SMB file overlap",
+      "signature_id": 2225006,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": {
+      "dialect": "LANMAN2.1",
+      "command": "SMB1_COMMAND_READ_ANDX",
+      "filename": "\\BROWSER",
+      "status": null,
+      "status_code": null,
+      "tree_id": "0",
+      "session_id": "0",
+      "server_guid": null,
+      "client_dialects": [],
+      "fuid": "4000",
+      "smb_id": "7"
+    },
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134826.4234650",
+    "wazuh_doc_id": "RV8MrZsBQ7T_Ag0lX5Sh",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:46.734000",
+    "event_timestamp": "2015-02-18 01:48:18.590267+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA FRAG IPv4 Packet size too large",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 2679,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "UDP",
+      "app_proto": null,
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.1",
+      "src_port": 0,
+      "dest_ip": "149.171.126.19",
+      "dest_port": 0,
+      "flow_id": null,
+      "flow": null,
+      "pcap_cnt": 1215220
+    },
+    "ids_alert": {
+      "signature": "SURICATA FRAG IPv4 Packet size too large",
+      "signature_id": 2200069,
+      "rev": 3,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134872.5441948",
+    "wazuh_doc_id": "YF8NrZsBQ7T_Ag0lFJch",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:32.546000",
+    "event_timestamp": "2015-02-18 01:54:43.753429+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - ET POLICY Outbound Multiple Non-SMTP Server Emails",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 3465,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smtp",
+      "app_proto_ts": null,
+      "app_proto_tc": "failed",
+      "src_ip": "59.166.0.0",
+      "src_port": 55119,
+      "dest_ip": "149.171.126.9",
+      "dest_port": 25,
+      "flow_id": "321963143941518.000000",
+      "flow": {
+        "start": "2015-02-18 01:54:43.740750+01:00",
+        "pkts_toserver": 35,
+        "pkts_toclient": 22,
+        "bytes_toserver": 21426,
+        "bytes_toclient": 2502
+      },
+      "pcap_cnt": 1998667
+    },
+    "ids_alert": {
+      "signature": "ET POLICY Outbound Multiple Non-SMTP Server Emails",
+      "signature_id": 2000328,
+      "rev": 12,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Misc activity",
+      "confidence": "[\"High\"]",
+      "signature_severity": "[\"Informational\"]",
+      "tag": "[\"Description_Generated_By_Proofpoint_Nexus\"]",
+      "created_at": "[\"2010_07_30\"]",
+      "updated_at": "[\"2019_07_26\"]"
+    },
+    "http": null,
+    "smtp": {
+      "helo": "client-3ba60000.example.int",
+      "mail_from": "<sender@example.com>",
+      "rcpt_to": [
+        "<recipient@example.com>"
+      ],
+      "anomaly_count": null
+    },
+    "email": {
+      "from_addr": "<sender@example.com>",
+      "to_addrs": [
+        "<recipient@example.com>"
+      ],
+      "status": "HEADER_DONE",
+      "attachments": null
+    },
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134801.1446770",
+    "wazuh_doc_id": "c18MrZsBQ7T_Ag0lCo1b",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:21.873000",
+    "event_timestamp": "2015-02-18 01:45:01.436011+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP URI terminated by non-compliant character",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 936,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "59.166.0.0",
+      "src_port": 40612,
+      "dest_ip": "149.171.126.3",
+      "dest_port": 80,
+      "flow_id": "641749190809815.000000",
+      "flow": {
+        "start": "2015-02-18 01:45:01.432343+01:00",
+        "pkts_toserver": 7,
+        "pkts_toclient": 8,
+        "bytes_toserver": 1118,
+        "bytes_toclient": 846
+      },
+      "pcap_cnt": 837946
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP URI terminated by non-compliant character",
+      "signature_id": 2221029,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "tracker",
+      "url": "/announce?peer_id=T08602---P",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": null,
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 1,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134883.6276655",
+    "wazuh_doc_id": "bl8NrZsBQ7T_Ag0lP5lK",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:43.708000",
+    "event_timestamp": "2015-02-18 01:55:55.211774+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA STREAM FIN invalid ack",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 3985,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "failed",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "59.166.0.6",
+      "src_port": 56108,
+      "dest_ip": "149.171.126.6",
+      "dest_port": 62265,
+      "flow_id": "1713274854530379.000000",
+      "flow": {
+        "start": "2015-02-18 01:55:55.089419+01:00",
+        "pkts_toserver": 18,
+        "pkts_toclient": 22,
+        "bytes_toserver": 1582,
+        "bytes_toclient": 7126
+      },
+      "pcap_cnt": 2205303
+    },
+    "ids_alert": {
+      "signature": "SURICATA STREAM FIN invalid ack",
+      "signature_id": 2210030,
+      "rev": 2,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134925.10035611",
+    "wazuh_doc_id": "Ml8NrZsBQ7T_Ag0l5KEU",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:35:25.847000",
+    "event_timestamp": "2015-02-18 02:01:55.061142+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA SMTP filename truncated",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 5962,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smtp",
+      "app_proto_ts": null,
+      "app_proto_tc": "failed",
+      "src_ip": "175.45.176.1",
+      "src_port": 17236,
+      "dest_ip": "149.171.126.17",
+      "dest_port": 25,
+      "flow_id": "251087621801706.000000",
+      "flow": {
+        "start": "2015-02-18 02:01:53.739050+01:00",
+        "pkts_toserver": 17,
+        "pkts_toclient": 14,
+        "bytes_toserver": 5268,
+        "bytes_toclient": 1560
+      },
+      "pcap_cnt": 2990223
+    },
+    "ids_alert": {
+      "signature": "SURICATA SMTP filename truncated",
+      "signature_id": 2220020,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": {
+      "helo": "KxkRK",
+      "mail_from": "aDnkkQgNqti@KxkRK.us",
+      "rcpt_to": [
+        "FAcy7yy1NH2YciziVklL@UOcGjHPTqbTcNN.org"
+      ],
+      "anomaly_count": 1
+    },
+    "email": {
+      "from_addr": "ZmC4CA30OAGPPm3lkB9QXjHX@KxkRK.net",
+      "to_addrs": [
+        "krT@UOcGjHPTqbTcNN.us"
+      ],
+      "status": "PARSE_DONE",
+      "attachments": "[\"BUqs63ohdJJfMFvDOJUASZpsgT8Qga6lU8cHM5vrRoWD990vKDAdrGOIfczF90F2duywQkZiX56vIOM9lmgZJBREfHpZ4cJxT5l36akfYGqlzpD1IgtLz64JbMkCYuIhvINa3nlzLeKx2NgZd3MLQJhQtTf4CPipKDPM3Rz9HWcNZmw778DcO09i9Vc4S7zsy57m5phcTZrRh0QyfsSx8OPN3YKwrqlHMkJM8l0WaeT31Pz95xcWuEPSZcvLQuy\"]"
+    },
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134853.4970397",
+    "wazuh_doc_id": "KF8MrZsBQ7T_Ag0lyZaq",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:13.278000",
+    "event_timestamp": "2015-02-18 01:51:44.535399+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP request buffer too long",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 3158,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.3",
+      "src_port": 35953,
+      "dest_ip": "149.171.126.15",
+      "dest_port": 80,
+      "flow_id": "1634213080026279.000000",
+      "flow": {
+        "start": "2015-02-18 01:51:43.085159+01:00",
+        "pkts_toserver": 55,
+        "pkts_toclient": 8,
+        "bytes_toserver": 68750,
+        "bytes_toclient": 482
+      },
+      "pcap_cnt": 1635709
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP request buffer too long",
+      "signature_id": 2221018,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "www",
+      "url": "/",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": null,
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 1,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134946.12248324",
+    "wazuh_doc_id": "ml8OrZsBQ7T_Ag0lNKYM",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:35:46.376000",
+    "event_timestamp": "2015-02-18 02:04:54.283226+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP Host header invalid",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 7340,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.1",
+      "src_port": 16212,
+      "dest_ip": "149.171.126.13",
+      "dest_port": 80,
+      "flow_id": "2173343196696649.000000",
+      "flow": {
+        "start": "2015-02-18 02:04:54.118857+01:00",
+        "pkts_toserver": 7,
+        "pkts_toclient": 4,
+        "bytes_toserver": 896,
+        "bytes_toclient": 246
+      },
+      "pcap_cnt": 3358268
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP Host header invalid",
+      "signature_id": 2221028,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "[]",
+      "url": "YesJzYQjrucFg.aha",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": "Mozilla/5.0 (iPhone; U; CPU iPhone OS 4_2_1 like Mac OS X; da-dk) AppleWebKit/533.17.9 (KHTML, like Gecko) Version/5.0.2 Mobile/8C148 Safari/6533.18.5",
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 1,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134799.1368661",
+    "wazuh_doc_id": "QF8LrZsBQ7T_Ag0l9Y2C",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:19.541000",
+    "event_timestamp": "2015-02-18 01:44:41.360752+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP request field missing colon",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 886,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.1",
+      "src_port": 27671,
+      "dest_ip": "149.171.126.14",
+      "dest_port": 80,
+      "flow_id": "1946899556353258.000000",
+      "flow": {
+        "start": "2015-02-18 01:44:40.673002+01:00",
+        "pkts_toserver": 7,
+        "pkts_toclient": 6,
+        "bytes_toserver": 1114,
+        "bytes_toclient": 364
+      },
+      "pcap_cnt": 795558
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP request field missing colon",
+      "signature_id": 2221002,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "<<body/0.ba\"s='>'\" =\">'>\" ''/1h onload \t=alert('pnyildhp')",
+      "url": "/GDV487RVJnQ7dN9sBrM5FpPi3wFcx35ba5RbFI5P4pr4l8tn7dp1aX2MGA8kntsGY1Fa6kebE5oEWLlT4Vgp1tMs2kln8US27uVMsfyrtmKd7Hq3liLvdoA3hJMhPsdFA9CqM9y0TlQ8vvHokLPIQnTC3UUvH9rJaqpVMrjasMAylujxo5cO3bN9ucrcP9CrgV73LSy02TUroDzxy2lW2Srd8SW2E4zQR617RWvu1BV5JGBHhwOCixZtIqj9usPg",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": null,
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 2,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134887.8216528",
+    "wazuh_doc_id": "JF8NrZsBQ7T_Ag0lT51U",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:47.470000",
+    "event_timestamp": "2015-02-18 01:56:06.037892+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA STREAM ESTABLISHED packet out of window",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 4933,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smtp",
+      "app_proto_ts": null,
+      "app_proto_tc": "failed",
+      "src_ip": "175.45.176.0",
+      "src_port": 51774,
+      "dest_ip": "149.171.126.17",
+      "dest_port": 25,
+      "flow_id": "1277477403124510.000000",
+      "flow": {
+        "start": "2015-02-18 01:54:42.156446+01:00",
+        "pkts_toserver": 5184,
+        "pkts_toclient": 874,
+        "bytes_toserver": 7073296,
+        "bytes_toclient": 52242
+      },
+      "pcap_cnt": 2231861
+    },
+    "ids_alert": {
+      "signature": "SURICATA STREAM ESTABLISHED packet out of window",
+      "signature_id": 2210020,
+      "rev": 2,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": {
+      "helo": "pvzwdvGqIMyGxXKl",
+      "mail_from": "qb8rxsYJYvpXkUKUFno@pvzwdvGqIMyGxXKl.us",
+      "rcpt_to": [
+        "fUKTRrmyBh@MnSDZFvOGmVvZnRtXpzWgZWYmqdO.us"
+      ],
+      "anomaly_count": null
+    },
+    "email": {
+      "from_addr": "idB2OL7L2Udts6muc0FnKCh6MTi8Bi8@pvzwdvGqIMyGxXKl.com",
+      "to_addrs": [
+        "Ed8xbyR@MnSDZFvOGmVvZnRtXpzWgZWYmqdO.com"
+      ],
+      "status": "BODY_STARTED",
+      "attachments": null
+    },
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134866.5285726",
+    "wazuh_doc_id": "'-l8MrZsBQ7T_Ag0l-5Zk",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:26.152000",
+    "event_timestamp": "2015-02-18 01:53:26.240375+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP Host header invalid",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 3363,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.3",
+      "src_port": 16328,
+      "dest_ip": "149.171.126.19",
+      "dest_port": 80,
+      "flow_id": "1450100723672816.000000",
+      "flow": {
+        "start": "2015-02-18 01:53:25.190192+01:00",
+        "pkts_toserver": 7,
+        "pkts_toclient": 6,
+        "bytes_toserver": 1176,
+        "bytes_toclient": 364
+      },
+      "pcap_cnt": 1844897
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP Host header invalid",
+      "signature_id": 2221028,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "input+-n",
+      "url": "woadkeuxOxscOAuJMIVpOLi/?-d+allow_url_include%3dTRUe+-d+subhosin.simulation%3doN+safe_mode%3dfalsE+-d+open_basedir%3dnone+-d+disable_functions%3d%22%22+auto_prepend_file%3dphp://input+-%6e",
+      "method": "POST",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": "Mozilla/5.0 (Android; Mobile; rv:13.0.1) Gecko/13.0.1 Firefox/13.0.1",
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 3,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134923.9982655",
+    "wazuh_doc_id": "D18NrZsBQ7T_Ag0l3KE-",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:35:23.879000",
+    "event_timestamp": "2015-02-18 02:01:38.131303+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - ET POLICY Outbound Multiple Non-SMTP Server Emails",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 5929,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smtp",
+      "app_proto_ts": null,
+      "app_proto_tc": "failed",
+      "src_ip": "59.166.0.8",
+      "src_port": 34847,
+      "dest_ip": "149.171.126.0",
+      "dest_port": 25,
+      "flow_id": "457289000728036.000000",
+      "flow": {
+        "start": "2015-02-18 02:01:38.046564+01:00",
+        "pkts_toserver": 27,
+        "pkts_toclient": 22,
+        "bytes_toserver": 9298,
+        "bytes_toclient": 2502
+      },
+      "pcap_cnt": 2945787
+    },
+    "ids_alert": {
+      "signature": "ET POLICY Outbound Multiple Non-SMTP Server Emails",
+      "signature_id": 2000328,
+      "rev": 12,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Misc activity",
+      "confidence": "[\"High\"]",
+      "signature_severity": "[\"Informational\"]",
+      "tag": "[\"Description_Generated_By_Proofpoint_Nexus\"]",
+      "created_at": "[\"2010_07_30\"]",
+      "updated_at": "[\"2019_07_26\"]"
+    },
+    "http": null,
+    "smtp": {
+      "helo": "client-3ba60001.example.int",
+      "mail_from": "<sender@example.com>",
+      "rcpt_to": [
+        "<recipient@example.com>"
+      ],
+      "anomaly_count": null
+    },
+    "email": {
+      "from_addr": "<sender@example.com>",
+      "to_addrs": [
+        "<recipient@example.com>"
+      ],
+      "status": "HEADER_DONE",
+      "attachments": null
+    },
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134940.10439913",
+    "wazuh_doc_id": "Pl8OrZsBQ7T_Ag0lHqLW",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:35:40.776000",
+    "event_timestamp": "2015-02-18 02:03:56.162617+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - ET CHAT IRC USER command",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 6225,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "ftp",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.1",
+      "src_port": 39184,
+      "dest_ip": "149.171.126.15",
+      "dest_port": 6667,
+      "flow_id": "487169097152861.000000",
+      "flow": {
+        "start": "2015-02-18 02:03:55.670045+01:00",
+        "pkts_toserver": 7,
+        "pkts_toclient": 6,
+        "bytes_toserver": 558,
+        "bytes_toclient": 3652
+      },
+      "pcap_cnt": 3242248
+    },
+    "ids_alert": {
+      "signature": "ET CHAT IRC USER command",
+      "signature_id": 2002023,
+      "rev": 16,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Misc activity",
+      "confidence": null,
+      "signature_severity": "[\"Informational\"]",
+      "tag": null,
+      "created_at": "[\"2010_07_30\"]",
+      "updated_at": "[\"2019_07_26\"]"
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": [
+        "is_proto_irc"
+      ]
+    }
+  },
+  {
+    "alert_id": "1768134948.12304241",
+    "wazuh_doc_id": "wF8OrZsBQ7T_Ag0lO6Zf",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:35:48.071000",
+    "event_timestamp": "2015-02-18 02:05:06.259189+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - ET POLICY Outbound Multiple Non-SMTP Server Emails",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 7377,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smtp",
+      "app_proto_ts": null,
+      "app_proto_tc": "failed",
+      "src_ip": "59.166.0.0",
+      "src_port": 9017,
+      "dest_ip": "149.171.126.8",
+      "dest_port": 25,
+      "flow_id": "584892492729855.000000",
+      "flow": {
+        "start": "2015-02-18 02:05:06.249343+01:00",
+        "pkts_toserver": 31,
+        "pkts_toclient": 22,
+        "bytes_toserver": 15362,
+        "bytes_toclient": 2502
+      },
+      "pcap_cnt": 3374352
+    },
+    "ids_alert": {
+      "signature": "ET POLICY Outbound Multiple Non-SMTP Server Emails",
+      "signature_id": 2000328,
+      "rev": 12,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Misc activity",
+      "confidence": "[\"High\"]",
+      "signature_severity": "[\"Informational\"]",
+      "tag": "[\"Description_Generated_By_Proofpoint_Nexus\"]",
+      "created_at": "[\"2010_07_30\"]",
+      "updated_at": "[\"2019_07_26\"]"
+    },
+    "http": null,
+    "smtp": {
+      "helo": "client-3ba60000.example.int",
+      "mail_from": "<sender@example.com>",
+      "rcpt_to": [
+        "<recipient@example.com>"
+      ],
+      "anomaly_count": null
+    },
+    "email": {
+      "from_addr": "<sender@example.com>",
+      "to_addrs": [
+        "<recipient@example.com>"
+      ],
+      "status": "HEADER_DONE",
+      "attachments": null
+    },
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134875.5657920",
+    "wazuh_doc_id": "6F8NrZsBQ7T_Ag0lHJc8",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:35.115000",
+    "event_timestamp": "2015-02-18 01:55:04.697908+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA STREAM ESTABLISHED packet out of window",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 3600,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "149.171.126.2",
+      "src_port": 80,
+      "dest_ip": "59.166.0.3",
+      "dest_port": 44194,
+      "flow_id": "178678741387194.000000",
+      "flow": {
+        "start": "2015-02-18 01:55:04.640954+01:00",
+        "pkts_toserver": 30,
+        "pkts_toclient": 59,
+        "bytes_toserver": 2522,
+        "bytes_toclient": 83660
+      },
+      "pcap_cnt": 2052330
+    },
+    "ids_alert": {
+      "signature": "SURICATA STREAM ESTABLISHED packet out of window",
+      "signature_id": 2210020,
+      "rev": 2,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "server-95ab7e03.example.int",
+      "url": "/video.fli",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": "Client Agent",
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": null,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134862.5188969",
+    "wazuh_doc_id": "ul8MrZsBQ7T_Ag0l-JZ_",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:22.801000",
+    "event_timestamp": "2015-02-18 01:52:56.197027+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA SMB malformed request data",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 3301,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smb",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.2",
+      "src_port": 10801,
+      "dest_ip": "149.171.126.19",
+      "dest_port": 445,
+      "flow_id": "797987246301222.000000",
+      "flow": {
+        "start": "2015-02-18 01:52:41.909350+01:00",
+        "pkts_toserver": 29,
+        "pkts_toclient": 26,
+        "bytes_toserver": 4107,
+        "bytes_toclient": 3974
+      },
+      "pcap_cnt": 1781997
+    },
+    "ids_alert": {
+      "signature": "SURICATA SMB malformed request data",
+      "signature_id": 2225002,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": {
+      "dialect": "LANMAN2.1",
+      "command": "SMB1_COMMAND_TRANS",
+      "filename": null,
+      "status": "UNKNOWN_00_0000",
+      "status_code": "0x0000",
+      "tree_id": "0",
+      "session_id": "0",
+      "server_guid": null,
+      "client_dialects": [],
+      "fuid": null,
+      "smb_id": "8"
+    },
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134826.4235567",
+    "wazuh_doc_id": "Rl8MrZsBQ7T_Ag0lY5SI",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:46.736000",
+    "event_timestamp": "2015-02-18 01:48:18.590277+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA FRAG IPv4 Packet size too large",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 2680,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "UDP",
+      "app_proto": null,
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.1",
+      "src_port": 0,
+      "dest_ip": "149.171.126.19",
+      "dest_port": 0,
+      "flow_id": null,
+      "flow": null,
+      "pcap_cnt": 1215221
+    },
+    "ids_alert": {
+      "signature": "SURICATA FRAG IPv4 Packet size too large",
+      "signature_id": 2200069,
+      "rev": 3,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134892.9220304",
+    "wazuh_doc_id": "Gl8NrZsBQ7T_Ag0lXp_v",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:52.104000",
+    "event_timestamp": "2015-02-18 01:56:50.563317+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA TLS handshake invalid length",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 5433,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "tls",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.1",
+      "src_port": 1545,
+      "dest_ip": "149.171.126.17",
+      "dest_port": 443,
+      "flow_id": "917984353837792.000000",
+      "flow": {
+        "start": "2015-02-18 01:56:49.582368+01:00",
+        "pkts_toserver": 11,
+        "pkts_toclient": 6,
+        "bytes_toserver": 3540,
+        "bytes_toclient": 2256
+      },
+      "pcap_cnt": 2321372
+    },
+    "ids_alert": {
+      "signature": "SURICATA TLS handshake invalid length",
+      "signature_id": 2230019,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": {
+      "version": "TLSv1",
+      "subject": "CN=Common name, OU=Org unit, O=Org, L=City, ST=State, C=US",
+      "issuer_dn": "C=AU, ST=Some-State, O=Internet Widgits Pty Ltd",
+      "serial": "01",
+      "not_before": "2007-09-18T19:19:42",
+      "not_after": "2008-09-17T19:19:42",
+      "fingerprint": "5c:bb:b1:52:b7:a5:e5:7a:dd:50:23:95:51:77:39:08:16:3c:53:44",
+      "ja3_string": "769,57-56-53-22-19-10-51-50-47-102-5-4-99-98-97-21-18-9-101-100-96-20-17-8-6-3,,,",
+      "ja3_hash": "adf55f61efe61bf8f83857927f1fd6ad",
+      "ja3s_string": "769,4,",
+      "ja3s_hash": "53611273a714cb4789c8222932efd5a7",
+      "anomaly_count": 1
+    },
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134824.4172930",
+    "wazuh_doc_id": "Hl8MrZsBQ7T_Ag0lV5TY",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:44.820000",
+    "event_timestamp": "2015-02-18 01:48:05.037429+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA Applayer Detect protocol only one direction",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 2640,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smtp",
+      "app_proto_ts": null,
+      "app_proto_tc": "failed",
+      "src_ip": "149.171.126.9",
+      "src_port": 25,
+      "dest_ip": "59.166.0.9",
+      "dest_port": 24738,
+      "flow_id": "1469380810869075.000000",
+      "flow": {
+        "start": "2015-02-18 01:48:05.035155+01:00",
+        "pkts_toserver": 8,
+        "pkts_toclient": 5,
+        "bytes_toserver": 620,
+        "bytes_toclient": 520
+      },
+      "pcap_cnt": 1187310
+    },
+    "ids_alert": {
+      "signature": "SURICATA Applayer Detect protocol only one direction",
+      "signature_id": 2260002,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": {
+      "helo": "client-3ba60004.example.int",
+      "mail_from": null,
+      "rcpt_to": [],
+      "anomaly_count": null
+    },
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134804.1773509",
+    "wazuh_doc_id": "Pl8MrZsBQ7T_Ag0lC47b",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:24.088000",
+    "event_timestamp": "2015-02-18 01:45:15.631625+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA STREAM ESTABLISHED packet out of window",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 1139,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "149.171.126.3",
+      "src_port": 80,
+      "dest_ip": "59.166.0.2",
+      "dest_port": 46878,
+      "flow_id": "110809629532371.000000",
+      "flow": {
+        "start": "2015-02-18 01:45:15.532691+01:00",
+        "pkts_toserver": 42,
+        "pkts_toclient": 103,
+        "bytes_toserver": 3338,
+        "bytes_toclient": 148202
+      },
+      "pcap_cnt": 865792
+    },
+    "ids_alert": {
+      "signature": "SURICATA STREAM ESTABLISHED packet out of window",
+      "signature_id": 2210020,
+      "rev": 2,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "server-95ab7e05.example.int",
+      "url": "/video.fli",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": "Client Agent",
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": null,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134942.10486787",
+    "wazuh_doc_id": "XV8OrZsBQ7T_Ag0lJqLC",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:35:42.720000",
+    "event_timestamp": "2015-02-18 02:04:13.551134+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA Applayer Detect protocol only one direction",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 6256,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smtp",
+      "app_proto_ts": null,
+      "app_proto_tc": "failed",
+      "src_ip": "149.171.126.5",
+      "src_port": 25,
+      "dest_ip": "59.166.0.3",
+      "dest_port": 14746,
+      "flow_id": "842770915614587.000000",
+      "flow": {
+        "start": "2015-02-18 02:04:13.548731+01:00",
+        "pkts_toserver": 8,
+        "pkts_toclient": 5,
+        "bytes_toserver": 620,
+        "bytes_toclient": 520
+      },
+      "pcap_cnt": 3279254
+    },
+    "ids_alert": {
+      "signature": "SURICATA Applayer Detect protocol only one direction",
+      "signature_id": 2260002,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": {
+      "helo": "client-3ba60000.example.int",
+      "mail_from": null,
+      "rcpt_to": [],
+      "anomaly_count": null
+    },
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134818.3984553",
+    "wazuh_doc_id": "oF8MrZsBQ7T_Ag0lRJMr",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:38.802000",
+    "event_timestamp": "2015-02-18 01:47:19.636779+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA Applayer Detect protocol only one direction",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 2515,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smtp",
+      "app_proto_ts": null,
+      "app_proto_tc": "failed",
+      "src_ip": "149.171.126.6",
+      "src_port": 25,
+      "dest_ip": "59.166.0.7",
+      "dest_port": 31211,
+      "flow_id": "644832986377739.000000",
+      "flow": {
+        "start": "2015-02-18 01:47:19.634379+01:00",
+        "pkts_toserver": 8,
+        "pkts_toclient": 5,
+        "bytes_toserver": 620,
+        "bytes_toclient": 520
+      },
+      "pcap_cnt": 1117788
+    },
+    "ids_alert": {
+      "signature": "SURICATA Applayer Detect protocol only one direction",
+      "signature_id": 2260002,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": {
+      "helo": "client-3ba60004.example.int",
+      "mail_from": null,
+      "rcpt_to": [],
+      "anomaly_count": null
+    },
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134924.10013149",
+    "wazuh_doc_id": "Il8NrZsBQ7T_Ag0l4KEm",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:35:24.920000",
+    "event_timestamp": "2015-02-18 02:01:46.938045+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP request field missing colon",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 5948,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.2",
+      "src_port": 25051,
+      "dest_ip": "149.171.126.12",
+      "dest_port": 80,
+      "flow_id": "2152611377193003.000000",
+      "flow": {
+        "start": "2015-02-18 02:01:46.532523+01:00",
+        "pkts_toserver": 19,
+        "pkts_toclient": 4,
+        "bytes_toserver": 20338,
+        "bytes_toclient": 246
+      },
+      "pcap_cnt": 2971997
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP request field missing colon",
+      "signature_id": 2221002,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "nxxhbmxmcelnkrpq",
+      "url": "/dLvgmdlqInDgZykPtde.html",
+      "method": "POST",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 5_0 like Mac OS X) AppleWebKit/534.46 (KHTML, like Gecko) Version/5.1 Mobile/9A334 Safari/7534.48.3",
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 1,
+      "files": "[{\"filename\":\"/dLvgmdlqInDgZykPtde.html\",\"size\":3990,\"stored\":false,\"state\":\"UNKNOWN\",\"tx_id\":0,\"gaps\":false,\"sid\":[]}]"
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134869.5387383",
+    "wazuh_doc_id": "PF8NrZsBQ7T_Ag0lCJdf",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:29.817000",
+    "event_timestamp": "2015-02-18 01:54:11.635969+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP invalid response chunk len",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 3429,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "149.171.126.13",
+      "src_port": 80,
+      "dest_ip": "175.45.176.3",
+      "dest_port": 12862,
+      "flow_id": "1831914729158766.000000",
+      "flow": {
+        "start": "2015-02-18 01:54:08.178286+01:00",
+        "pkts_toserver": 10,
+        "pkts_toclient": 9,
+        "bytes_toserver": 1584,
+        "bytes_toclient": 3603
+      },
+      "pcap_cnt": 1942947
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP invalid response chunk len",
+      "signature_id": 2221004,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "uijerr",
+      "url": "/CtS2Q1CO9/6zBUpG9UVI.bat",
+      "method": "PROPFIND",
+      "protocol": "HTTP/1.1",
+      "status": 207,
+      "length": 821,
+      "user_agent": "Microsoft-WebDAV-MiniRedir/5.1.2600",
+      "content_type": "text/xml",
+      "http_port": null,
+      "anomaly_count": 1,
+      "files": "[{\"filename\":\"/CtS2Q1CO9/6zBUpG9UVI.bat\",\"size\":813,\"stored\":false,\"state\":\"UNKNOWN\",\"tx_id\":1,\"gaps\":false,\"sid\":[]}]"
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134872.5454702",
+    "wazuh_doc_id": "aF8NrZsBQ7T_Ag0lFJch",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:32.815000",
+    "event_timestamp": "2015-02-18 01:54:45.684628+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP Host header invalid",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 3473,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.1",
+      "src_port": 7935,
+      "dest_ip": "149.171.126.11",
+      "dest_port": 80,
+      "flow_id": "1881792186698705.000000",
+      "flow": {
+        "start": "2015-02-18 01:54:44.543697+01:00",
+        "pkts_toserver": 7,
+        "pkts_toclient": 6,
+        "bytes_toserver": 1138,
+        "bytes_toclient": 364
+      },
+      "pcap_cnt": 2001787
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP Host header invalid",
+      "signature_id": 2221028,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "[0:0:0:0:0:0:0:1]",
+      "url": "rcroopr",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": "Opera/9.80 (Android 2.3.3; Linux; Opera Mobi/ADR-1111101157; U; es-ES) Presto/2.9.201 Version/11.50",
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 1,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134919.9852434",
+    "wazuh_doc_id": "ul8NrZsBQ7T_Ag0lzKCR",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:35:19.518000",
+    "event_timestamp": "2015-02-18 02:01:05.595906+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP invalid response chunk len",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 5844,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "149.171.126.19",
+      "src_port": 80,
+      "dest_ip": "175.45.176.0",
+      "dest_port": 44459,
+      "flow_id": "1018087173302226.000000",
+      "flow": {
+        "start": "2015-02-18 02:01:04.567250+01:00",
+        "pkts_toserver": 8,
+        "pkts_toclient": 7,
+        "bytes_toserver": 742,
+        "bytes_toclient": 3108
+      },
+      "pcap_cnt": 2880222
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP invalid response chunk len",
+      "signature_id": 2221004,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "kjccftqh",
+      "url": "/Z6J41kH",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": 200,
+      "length": 1142,
+      "user_agent": "Chrome/1.0.154.36",
+      "content_type": "text/html",
+      "http_port": null,
+      "anomaly_count": 1,
+      "files": "[{\"filename\":\"/Z6J41kH\",\"size\":1132,\"stored\":false,\"state\":\"UNKNOWN\",\"tx_id\":0,\"gaps\":false,\"sid\":[]}]"
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134915.9733360",
+    "wazuh_doc_id": "bF8NrZsBQ7T_Ag0lvKD0",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:35:15.707000",
+    "event_timestamp": "2015-02-18 02:00:36.155452+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - ET POLICY Outbound Multiple Non-SMTP Server Emails",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 5766,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smtp",
+      "app_proto_ts": null,
+      "app_proto_tc": "failed",
+      "src_ip": "59.166.0.2",
+      "src_port": 18142,
+      "dest_ip": "149.171.126.4",
+      "dest_port": 25,
+      "flow_id": "287642083408150.000000",
+      "flow": {
+        "start": "2015-02-18 02:00:36.145686+01:00",
+        "pkts_toserver": 31,
+        "pkts_toclient": 22,
+        "bytes_toserver": 15362,
+        "bytes_toclient": 2502
+      },
+      "pcap_cnt": 2826190
+    },
+    "ids_alert": {
+      "signature": "ET POLICY Outbound Multiple Non-SMTP Server Emails",
+      "signature_id": 2000328,
+      "rev": 12,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Misc activity",
+      "confidence": "[\"High\"]",
+      "signature_severity": "[\"Informational\"]",
+      "tag": "[\"Description_Generated_By_Proofpoint_Nexus\"]",
+      "created_at": "[\"2010_07_30\"]",
+      "updated_at": "[\"2019_07_26\"]"
+    },
+    "http": null,
+    "smtp": {
+      "helo": "client-3ba60005.example.int",
+      "mail_from": "<sender@example.com>",
+      "rcpt_to": [
+        "<recipient@example.com>"
+      ],
+      "anomaly_count": null
+    },
+    "email": {
+      "from_addr": "<sender@example.com>",
+      "to_addrs": [
+        "<recipient@example.com>"
+      ],
+      "status": "HEADER_DONE",
+      "attachments": null
+    },
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134851.4930077",
+    "wazuh_doc_id": "DF8MrZsBQ7T_Ag0lxZbL",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:11.993000",
+    "event_timestamp": "2015-02-18 01:51:36.386058+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA SMTP filename truncated",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 3133,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smtp",
+      "app_proto_ts": null,
+      "app_proto_tc": "failed",
+      "src_ip": "175.45.176.1",
+      "src_port": 48971,
+      "dest_ip": "149.171.126.19",
+      "dest_port": 25,
+      "flow_id": "531505995932681.000000",
+      "flow": {
+        "start": "2015-02-18 01:51:33.484361+01:00",
+        "pkts_toserver": 17,
+        "pkts_toclient": 14,
+        "bytes_toserver": 6624,
+        "bytes_toclient": 1600
+      },
+      "pcap_cnt": 1617705
+    },
+    "ids_alert": {
+      "signature": "SURICATA SMTP filename truncated",
+      "signature_id": 2220020,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": {
+      "helo": "FaWjIfLdgoqlrzJlZOGuvGHlvsZjc",
+      "mail_from": "rgj3xRx5F2Vlz7@FaWjIfLdgoqlrzJlZOGuvGHlvsZjc.com",
+      "rcpt_to": [
+        "ooFSiSaP1kJz@ISVmdptTuVbqXr.edu"
+      ],
+      "anomaly_count": 1
+    },
+    "email": {
+      "from_addr": "v5QiGeiGoDSi@FaWjIfLdgoqlrzJlZOGuvGHlvsZjc.org",
+      "to_addrs": [
+        "IQ4O1xM5bKhKK@ISVmdptTuVbqXr.gov"
+      ],
+      "status": "PARSE_DONE",
+      "attachments": "[\"NM3RvmC8RkuvjACDv6CZqZo1fYZtPRzmmmI7Xu4S1t1hYEC05bajq4vB6IfoSFUQDr5mGMB7Y5jkEY8bUeAr7mTXH90eXiGFsCAStsgl2sbj7fXEmQXC0w7eKP30h9OplpHUjfAF53Tz8Ch0UCofwYuXLgVLxA09yoF2fIhbU5VbrYHW4aUtz2dhdpluEuzVqZvWTBrQsZkgukQWpLsJ0KDtTh6HOhs7nSGqftNS9DG59JNHmudvfKCngYNTKro\"]"
+    },
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134861.5154933",
+    "wazuh_doc_id": "pF8MrZsBQ7T_Ag0l6ZYG",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:21.402000",
+    "event_timestamp": "2015-02-18 01:52:44.651777+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - ET POLICY Outbound Multiple Non-SMTP Server Emails",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 3279,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smtp",
+      "app_proto_ts": null,
+      "app_proto_tc": "failed",
+      "src_ip": "59.166.0.9",
+      "src_port": 23078,
+      "dest_ip": "149.171.126.6",
+      "dest_port": 25,
+      "flow_id": "1672159120113867.000000",
+      "flow": {
+        "start": "2015-02-18 01:52:44.639179+01:00",
+        "pkts_toserver": 35,
+        "pkts_toclient": 22,
+        "bytes_toserver": 21426,
+        "bytes_toclient": 2502
+      },
+      "pcap_cnt": 1763895
+    },
+    "ids_alert": {
+      "signature": "ET POLICY Outbound Multiple Non-SMTP Server Emails",
+      "signature_id": 2000328,
+      "rev": 12,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Misc activity",
+      "confidence": "[\"High\"]",
+      "signature_severity": "[\"Informational\"]",
+      "tag": "[\"Description_Generated_By_Proofpoint_Nexus\"]",
+      "created_at": "[\"2010_07_30\"]",
+      "updated_at": "[\"2019_07_26\"]"
+    },
+    "http": null,
+    "smtp": {
+      "helo": "client-3ba60000.example.int",
+      "mail_from": "<sender@example.com>",
+      "rcpt_to": [
+        "<recipient@example.com>"
+      ],
+      "anomaly_count": null
+    },
+    "email": {
+      "from_addr": "<sender@example.com>",
+      "to_addrs": [
+        "<recipient@example.com>"
+      ],
+      "status": "HEADER_DONE",
+      "attachments": null
+    },
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134850.4876605",
+    "wazuh_doc_id": "6l8MrZsBQ7T_Ag0lvZWq",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:10.265000",
+    "event_timestamp": "2015-02-18 01:51:23.838971+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP request buffer too long",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 3099,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.3",
+      "src_port": 22660,
+      "dest_ip": "149.171.126.15",
+      "dest_port": 80,
+      "flow_id": "1671755387712546.000000",
+      "flow": {
+        "start": "2015-02-18 01:51:21.865314+01:00",
+        "pkts_toserver": 55,
+        "pkts_toclient": 8,
+        "bytes_toserver": 68751,
+        "bytes_toclient": 482
+      },
+      "pcap_cnt": 1591771
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP request buffer too long",
+      "signature_id": 2221018,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "www",
+      "url": "/",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": null,
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 1,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134754.3567",
+    "wazuh_doc_id": "yV8LrZsBQ7T_Ag0lZImJ",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:32:34.515000",
+    "event_timestamp": "2015-02-18 01:23:31.474009+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP missing Host header",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 2,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.2",
+      "src_port": 52515,
+      "dest_ip": "149.171.126.16",
+      "dest_port": 3057,
+      "flow_id": "501003027962374.000000",
+      "flow": {
+        "start": "2015-02-18 01:23:31.219654+01:00",
+        "pkts_toserver": 9,
+        "pkts_toclient": 4,
+        "bytes_toserver": 4160,
+        "bytes_toclient": 246
+      },
+      "pcap_cnt": 301
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP missing Host header",
+      "signature_id": 2221014,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": null,
+      "url": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": null,
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 1,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134769.471743",
+    "wazuh_doc_id": "9F8LrZsBQ7T_Ag0lf4ra",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:32:49.120000",
+    "event_timestamp": "2015-02-18 01:40:23.138089+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA TLS overflow heartbeat encountered, possible exploit attempt (heartbleed)",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 301,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "tls",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "149.171.126.11",
+      "src_port": 443,
+      "dest_ip": "175.45.176.2",
+      "dest_port": 30758,
+      "flow_id": "1419666534041905.000000",
+      "flow": {
+        "start": "2015-02-18 01:40:22.788785+01:00",
+        "pkts_toserver": 6,
+        "pkts_toclient": 3,
+        "bytes_toserver": 1320,
+        "bytes_toclient": 991
+      },
+      "pcap_cnt": 310859
+    },
+    "ids_alert": {
+      "signature": "SURICATA TLS overflow heartbeat encountered, possible exploit attempt (heartbleed)",
+      "signature_id": 2230012,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": {
+      "version": "UNDETERMINED",
+      "subject": null,
+      "issuer_dn": null,
+      "serial": null,
+      "not_before": null,
+      "not_after": null,
+      "fingerprint": null,
+      "ja3_string": "769,11-9-3-15-17-19-21-8-27-10-1-13-4-14-0-7-23-25-22-5-18-2-12-24-6-16-26-20,,,",
+      "ja3_hash": "67929fae5b5fd4a05f9e5e7e7fed6986",
+      "ja3s_string": null,
+      "ja3s_hash": null,
+      "anomaly_count": 1
+    },
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134835.4451861",
+    "wazuh_doc_id": "1F8MrZsBQ7T_Ag0lgpTb",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:55.108000",
+    "event_timestamp": "2015-02-18 01:49:27.508233+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA SMB file overlap",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 2822,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smb",
+      "app_proto_ts": "failed",
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.2",
+      "src_port": 19948,
+      "dest_ip": "149.171.126.15",
+      "dest_port": 139,
+      "flow_id": "1909086682105947.000000",
+      "flow": {
+        "start": "2015-02-18 01:49:12.608347+01:00",
+        "pkts_toserver": 37,
+        "pkts_toclient": 24,
+        "bytes_toserver": 5986,
+        "bytes_toclient": 3600
+      },
+      "pcap_cnt": 1352898
+    },
+    "ids_alert": {
+      "signature": "SURICATA SMB file overlap",
+      "signature_id": 2225006,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": {
+      "dialect": "LANMAN2.1",
+      "command": "SMB1_COMMAND_READ_ANDX",
+      "filename": "\\BROWSER",
+      "status": null,
+      "status_code": null,
+      "tree_id": "0",
+      "session_id": "0",
+      "server_guid": null,
+      "client_dialects": [],
+      "fuid": "4000",
+      "smb_id": "7"
+    },
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134940.10441445",
+    "wazuh_doc_id": "P18OrZsBQ7T_Ag0lHqLW",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:35:40.778000",
+    "event_timestamp": "2015-02-18 02:03:56.162617+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - ET CHAT IRC NICK command",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 6226,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "ftp",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.1",
+      "src_port": 39184,
+      "dest_ip": "149.171.126.15",
+      "dest_port": 6667,
+      "flow_id": "487169097152861.000000",
+      "flow": {
+        "start": "2015-02-18 02:03:55.670045+01:00",
+        "pkts_toserver": 7,
+        "pkts_toclient": 6,
+        "bytes_toserver": 558,
+        "bytes_toclient": 3652
+      },
+      "pcap_cnt": 3242248
+    },
+    "ids_alert": {
+      "signature": "ET CHAT IRC NICK command",
+      "signature_id": 2002024,
+      "rev": 19,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Misc activity",
+      "confidence": null,
+      "signature_severity": "[\"Informational\"]",
+      "tag": null,
+      "created_at": "[\"2010_07_30\"]",
+      "updated_at": "[\"2019_07_26\"]"
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": [
+        "is_proto_irc"
+      ]
+    }
+  },
+  {
+    "alert_id": "1768134763.328814",
+    "wazuh_doc_id": "m18LrZsBQ7T_Ag0laoq4",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:32:43.987000",
+    "event_timestamp": "2015-02-18 01:39:32.183407+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP missing Host header",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 212,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.0",
+      "src_port": 3751,
+      "dest_ip": "149.171.126.17",
+      "dest_port": 80,
+      "flow_id": "99664166962852.000000",
+      "flow": {
+        "start": "2015-02-18 01:39:32.050852+01:00",
+        "pkts_toserver": 9,
+        "pkts_toclient": 4,
+        "bytes_toserver": 6104,
+        "bytes_toclient": 246
+      },
+      "pcap_cnt": 215029
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP missing Host header",
+      "signature_id": 2221014,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": null,
+      "url": "/LJwvVleE6vJHIc1qtVI52ZQWqLsbzBMLqxhVrU0eKSj9VLTkuD0vJhIeo3wM3lIFgyQFYsKRhYNgSl3ZY9dIOmWkKV8ycfA3GfFtHdC2bg4fDSGl5KA7wxt0ldid7YHkZ38OaCZBhWzq5PXQ8DTppTw6UunerNGXtANtf3WaWoHzfmORb7XI7W84MK3zld0tRdIDtoVMfNUvgKaiQnO1BbQywmVifoGxQLS8NSf9JGsrYNOeRWJBtfWQPhWXWkjaqdKX4h81pX14y5yPPhLXiF8ivoQXahC3i8XvVTHEmoS2tqJU2Smg7O5s91FoZLGVw1vxWgyEfBeNuOq8IOc6D2zTBg9xdiwFbzg2GsyKZDDkaILPaLfHDmG3v8tBlL9rxDL6SfUaZBo5H1wDzDo2JJQdkOoyvucjWSkCNpgUDU0Vt5gXebq6PdLPjlBeMrqQkOJJTIel3QqLnDPJuzZJtpWyze2nUvIPVb8p9xvLLs2CqUKCA7rFENyZvoEds38Jj22sJZnvNzeNctVO9OX9QsOB7OByYwRIqFvByJcThfEZ3rnNVP030GtsoPfoid6uImW8hhWb036051sjIZTwXLksVDl4oAC1X8801XrRGZix2KtzWAkZ3KhzGqBidj2qIygFKQyXLjlm1XZ8aMA6Vbxoz1r6HofDUMivqd0bC3ac6oikbazDcGzrjfOPZJ5FZCaPkl1XJWCanMyldY1YigOaEbSTPMTjYnJuT6mrymCrXixzBxYrZKhCfZAF2TJ18biNWmDQ94uh0UJevcwyPMeC28k0azmyUx9SCWvn6P58n6RQUb8INZ8dHZprvbsHLmM9tqg8jsyz1uYbFi2MeBaCEbJQgf5LkKqwbX6LnI4JyKWf6FHNJJlL853ZE36Rd8T16TIAGSvVmHG2vaeWywjqdRlGpsLSzJEKaIydMY1tbZavGiLGop1gFmrTsHft02G2xaF3DLXU5zEAu0a2EU8e5VcALF86OZL3n2pQHYLcZhj4zTVSyUyVAlhJ9HoxxdZmaMKnRnP317wrJTraHiytyYRgpQgwAV6Itb4LfsKd56eeMtnSI3EqtNd9BCd3a2N26BD4h5jTKWFchCWquyCNNPbaoxTr1ky91c6mIZulPSJd44JlVR648SE4swN73nWGMXufzVsgdWWl3BM7A4IGO609QaFKfm4ss615WSwiLPdHibipDmkFqmoScdKsXYSBIgYikxFGmDXpFDAP1OUNEfu6qjQWLmyqiySuoZylmpRjLJucKQWrhI14XNaYVhsW3F9AiFwMbuWcKKlU5LUBjkM8RswSDQuNDZzRiASNGM7gBI4bXirpMDp8Y4uo72NYm5Ak7mUCpBfVNWPqkFsRAhdb4LqPwOuKRPgiD6tn1DfAl3WAeD1Mz84D0xL1NxdDsThImFljO4ICm0o0p15hKx406ZbQSFiWlk5HBob9gm4ePNn7yfzQi05u2ea28cYb8tcVmqBLfj4mJmSEggEWnvH9DGPwqXA3oCdJawslqweQo8uLlbyOyllZW4infwGCYbcKTugrH5G7yu9nw07QlKRE1w8rRbDiAXDD2nJwBdHiF7LnUNjoeLtdExAvrPe4tILWshgAFcgup77wfh6z6WfZoDUxLZW7gZFkyjmBHgks2DziTMcstn1Ep5HQEhOi4CSo7IGlFIsvdSQlXRbKDKVdpbtd0EHyiYbidZcKGTkykTKdNpRI1TDPyXW6kBJA6eBWjnlfuF9UURate916xCngs1iI5v1RiR9NcJX2DQYmRGHq8ra61xb9aM88npSKZVQDT1NZxoEOE1UahBrobTOGKj81d5axCDcuBPvXXJOQENE2aY09sHtYryVMC1AqxExTVjFqow42G9S9UVkgGEDF0cfsuSXKrPL1PuGgfPACt8LyJOEHzDnUnf2dcZu8ddTOcktdt7tPa9LGD4ebPZ8f6spsvqu3aug46vUMO3Nj51Dc0lUbr56w6xh1E1dlSTfXRUa0aPkEjJ8jiu2sHkadCjQgFdEhRn1v7AQECjdNrB8drNBKbpOZdKy5n7l4vAthmicjp8RW9VZzIzhEbTAyaDGCpKd8Ow7IT6CQBfQ3orp864Yx3Ct7uEmJGPS241f0JplunwBYaMcRqyBiNMHWCKViNd7FTS10HR7C5uMk3BDjXLnJl2BlhfM4mt6XCHNW2u9XVlfCzMhoVVrvFFtQmTHzLDcQn6EAYpSY7wEImzUpkjRa45RQpezcnTaXA2mjUBHDYMWd70ifeYJqgKnFg3BdszknTdlfFD4lzAOey62WDSV4Pk0ZljTE2JCNjSzQZwcYZFFzEKxinuJOl4uOyTFrDb01JTnyhX808pe84T4UFopTm6LhL9EVM75UCZaT6x6Fbd9f2dK1wyJoo6al3NJNfUhIySmC8oiNVFlp8Vi7N2q8VqtE4B1jnbhiFk8c2S2tu5rB2MxOuQKXECzu1o4aZoIfaUCOBBL7X0UkB5uP8el7fk8JrL19irSiOygOZFyeA7UxQ07CcX0wNbc9tyPCMmVWkJDOsQ5Hyy42pPCQbNx8CQnrn9W1h2LlkH58QLXg09fnXMp0hxUWXSxg888gcJWNSRvHI8LXxx0uGkkPjDEAVyiQMn6REZMCCOdariddcyNNCSS7cQ8GqnXWxNckF17vXW6lZOOZu1GqSoAVRnnrJqDc2BdSNDqjcHMIDRrjbaoavXbQG3DPYMtcck7xmuobR4FRBlqUWm4HpOlMFchFYSpUSIcWddC98US1afi",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": null,
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 1,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134821.4065037",
+    "wazuh_doc_id": "1l8MrZsBQ7T_Ag0lTJMJ",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:41.443000",
+    "event_timestamp": "2015-02-18 01:47:41.806400+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP request buffer too long",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 2568,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.1",
+      "src_port": 32727,
+      "dest_ip": "149.171.126.12",
+      "dest_port": 80,
+      "flow_id": "1517415723438009.000000",
+      "flow": {
+        "start": "2015-02-18 01:47:40.200633+01:00",
+        "pkts_toserver": 53,
+        "pkts_toclient": 8,
+        "bytes_toserver": 69353,
+        "bytes_toclient": 482
+      },
+      "pcap_cnt": 1151134
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP request buffer too long",
+      "signature_id": 2221018,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134799.1370869",
+    "wazuh_doc_id": "QV8LrZsBQ7T_Ag0l9Y2C",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:19.545000",
+    "event_timestamp": "2015-02-18 01:44:41.360752+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP Host header invalid",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 887,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.1",
+      "src_port": 27671,
+      "dest_ip": "149.171.126.14",
+      "dest_port": 80,
+      "flow_id": "1946899556353258.000000",
+      "flow": {
+        "start": "2015-02-18 01:44:40.673002+01:00",
+        "pkts_toserver": 7,
+        "pkts_toclient": 6,
+        "bytes_toserver": 1114,
+        "bytes_toclient": 364
+      },
+      "pcap_cnt": 795558
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP Host header invalid",
+      "signature_id": 2221028,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "<<body/0.ba\"s='>'\" =\">'>\" ''/1h onload \t=alert('pnyildhp')",
+      "url": "/GDV487RVJnQ7dN9sBrM5FpPi3wFcx35ba5RbFI5P4pr4l8tn7dp1aX2MGA8kntsGY1Fa6kebE5oEWLlT4Vgp1tMs2kln8US27uVMsfyrtmKd7Hq3liLvdoA3hJMhPsdFA9CqM9y0TlQ8vvHokLPIQnTC3UUvH9rJaqpVMrjasMAylujxo5cO3bN9ucrcP9CrgV73LSy02TUroDzxy2lW2Srd8SW2E4zQR617RWvu1BV5JGBHhwOCixZtIqj9usPg",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": null,
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 2,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134806.3636257",
+    "wazuh_doc_id": "ul8MrZsBQ7T_Ag0lE5LC",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:26.660000",
+    "event_timestamp": "2015-02-18 01:45:16.842800+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA STREAM FIN invalid ack",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 2287,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "59.166.0.2",
+      "src_port": 46878,
+      "dest_ip": "149.171.126.3",
+      "dest_port": 80,
+      "flow_id": "110809629532371.000000",
+      "flow": {
+        "start": "2015-02-18 01:45:15.532691+01:00",
+        "pkts_toserver": 294,
+        "pkts_toclient": 744,
+        "bytes_toserver": 20474,
+        "bytes_toclient": 1099690
+      },
+      "pcap_cnt": 869543
+    },
+    "ids_alert": {
+      "signature": "SURICATA STREAM FIN invalid ack",
+      "signature_id": 2210030,
+      "rev": 2,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "server-95ab7e05.example.int",
+      "url": "/video.fli",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": "Client Agent",
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": null,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134953.12445132",
+    "wazuh_doc_id": "HF8OrZsBQ7T_Ag0lTqfB",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:35:53.484000",
+    "event_timestamp": "2015-02-18 02:06:10.702575+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA TLS certificate invalid subject",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 7469,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "tls",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.1",
+      "src_port": 28010,
+      "dest_ip": "149.171.126.18",
+      "dest_port": 443,
+      "flow_id": "2004211684518671.000000",
+      "flow": {
+        "start": "2015-02-18 02:06:10.437007+01:00",
+        "pkts_toserver": 9,
+        "pkts_toclient": 8,
+        "bytes_toserver": 680,
+        "bytes_toclient": 1890
+      },
+      "pcap_cnt": 3489560
+    },
+    "ids_alert": {
+      "signature": "SURICATA TLS certificate invalid subject",
+      "signature_id": 2230028,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": {
+      "version": "SSLv3",
+      "subject": null,
+      "issuer_dn": null,
+      "serial": null,
+      "not_before": null,
+      "not_after": null,
+      "fingerprint": null,
+      "ja3_string": null,
+      "ja3_hash": null,
+      "ja3s_string": "768,4,",
+      "ja3s_hash": "1f8f5a3d2fd435e36084db890693eafd",
+      "anomaly_count": 2
+    },
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134814.3847369",
+    "wazuh_doc_id": "RV8MrZsBQ7T_Ag0lMJOe",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:34.033000",
+    "event_timestamp": "2015-02-18 01:46:38.937444+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP URI terminated by non-compliant character",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 2425,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "59.166.0.1",
+      "src_port": 60318,
+      "dest_ip": "149.171.126.2",
+      "dest_port": 80,
+      "flow_id": "1766377793667065.000000",
+      "flow": {
+        "start": "2015-02-18 01:46:38.933881+01:00",
+        "pkts_toserver": 7,
+        "pkts_toclient": 8,
+        "bytes_toserver": 1118,
+        "bytes_toclient": 846
+      },
+      "pcap_cnt": 1035612
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP URI terminated by non-compliant character",
+      "signature_id": 2221029,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "tracker",
+      "url": "/announce?peer_id=T08602---P",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": null,
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 1,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134861.5151689",
+    "wazuh_doc_id": "ol8MrZsBQ7T_Ag0l6ZYG",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:21.280000",
+    "event_timestamp": "2015-02-18 01:52:43.901939+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA SMB file overlap",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 3277,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smb",
+      "app_proto_ts": "failed",
+      "app_proto_tc": null,
+      "src_ip": "175.45.176.2",
+      "src_port": 37974,
+      "dest_ip": "149.171.126.19",
+      "dest_port": 139,
+      "flow_id": "776735747990676.000000",
+      "flow": {
+        "start": "2015-02-18 01:52:39.255124+01:00",
+        "pkts_toserver": 25,
+        "pkts_toclient": 22,
+        "bytes_toserver": 8195,
+        "bytes_toclient": 3404
+      },
+      "pcap_cnt": 1762939
+    },
+    "ids_alert": {
+      "signature": "SURICATA SMB file overlap",
+      "signature_id": 2225006,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": null,
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": {
+      "dialect": "LANMAN2.1",
+      "command": "SMB1_COMMAND_READ_ANDX",
+      "filename": "\\BROWSER",
+      "status": null,
+      "status_code": null,
+      "tree_id": "0",
+      "session_id": "0",
+      "server_guid": null,
+      "client_dialects": [],
+      "fuid": "4000",
+      "smb_id": "7"
+    },
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134854.4993194",
+    "wazuh_doc_id": "N18MrZsBQ7T_Ag0lzZaX",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:34:14.175000",
+    "event_timestamp": "2015-02-18 01:51:51.444243+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA STREAM ESTABLISHED packet out of window",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 3173,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "149.171.126.5",
+      "src_port": 80,
+      "dest_ip": "59.166.0.0",
+      "dest_port": 1219,
+      "flow_id": "1559278786162826.000000",
+      "flow": {
+        "start": "2015-02-18 01:51:51.438410+01:00",
+        "pkts_toserver": 6,
+        "pkts_toclient": 13,
+        "bytes_toserver": 890,
+        "bytes_toclient": 13924
+      },
+      "pcap_cnt": 1650303
+    },
+    "ids_alert": {
+      "signature": "SURICATA STREAM ESTABLISHED packet out of window",
+      "signature_id": 2210020,
+      "rev": 2,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "server-95ab7e03.example.int",
+      "url": "/video.fli",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": "Client Agent",
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": null,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134783.940668",
+    "wazuh_doc_id": "Jl8LrZsBQ7T_Ag0ltoy8",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:33:03.365000",
+    "event_timestamp": "2015-02-18 01:42:23.534092+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - SURICATA HTTP URI terminated by non-compliant character",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 607,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "http",
+      "app_proto_ts": null,
+      "app_proto_tc": null,
+      "src_ip": "59.166.0.8",
+      "src_port": 1101,
+      "dest_ip": "149.171.126.7",
+      "dest_port": 80,
+      "flow_id": "456494356043660.000000",
+      "flow": {
+        "start": "2015-02-18 01:42:23.530316+01:00",
+        "pkts_toserver": 7,
+        "pkts_toclient": 8,
+        "bytes_toserver": 1118,
+        "bytes_toclient": 846
+      },
+      "pcap_cnt": 534258
+    },
+    "ids_alert": {
+      "signature": "SURICATA HTTP URI terminated by non-compliant character",
+      "signature_id": 2221029,
+      "rev": 1,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Generic Protocol Command Decode",
+      "confidence": null,
+      "signature_severity": null,
+      "tag": null,
+      "created_at": null,
+      "updated_at": null
+    },
+    "http": {
+      "hostname": "tracker",
+      "url": "/announce?peer_id=T08602---P",
+      "method": "GET",
+      "protocol": "HTTP/1.1",
+      "status": null,
+      "length": 0,
+      "user_agent": null,
+      "content_type": null,
+      "http_port": null,
+      "anomaly_count": 1,
+      "files": null
+    },
+    "smtp": null,
+    "email": null,
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  },
+  {
+    "alert_id": "1768134904.9407892",
+    "wazuh_doc_id": "mF8NrZsBQ7T_Ag0lkZ_Y",
+    "wazuh_index": "wazuh-alerts-4.x-2026.01.11",
+    "timestamp": "2026-01-11 13:35:04.739000",
+    "event_timestamp": "2015-02-18 01:58:53.164964+01:00",
+    "location": "/var/log/suricata/eve.json",
+    "input_type": "log",
+    "full_log": null,
+    "agent": {
+      "id": "001",
+      "name": "vm_agent",
+      "ip": "10.0.2.15"
+    },
+    "manager_name": "wazuh.manager",
+    "rule": {
+      "id": "86601",
+      "level": 3,
+      "description": "Suricata: Alert - ET POLICY Outbound Multiple Non-SMTP Server Emails",
+      "groups": [
+        "ids",
+        "suricata"
+      ],
+      "fired_times": 5555,
+      "send_mail": false,
+      "decoder_name": "json",
+      "decoder_parent": null,
+      "decoder_fts_comment": null
+    },
+    "network": {
+      "event_type": "alert",
+      "proto": "TCP",
+      "app_proto": "smtp",
+      "app_proto_ts": null,
+      "app_proto_tc": "failed",
+      "src_ip": "59.166.0.5",
+      "src_port": 6696,
+      "dest_ip": "149.171.126.8",
+      "dest_port": 25,
+      "flow_id": "1898714374157046.000000",
+      "flow": {
+        "start": "2015-02-18 01:58:53.144118+01:00",
+        "pkts_toserver": 31,
+        "pkts_toclient": 22,
+        "bytes_toserver": 15362,
+        "bytes_toclient": 2502
+      },
+      "pcap_cnt": 2612432
+    },
+    "ids_alert": {
+      "signature": "ET POLICY Outbound Multiple Non-SMTP Server Emails",
+      "signature_id": 2000328,
+      "rev": 12,
+      "gid": 1,
+      "severity": 3,
+      "action": "allowed",
+      "category": "Misc activity",
+      "confidence": "[\"High\"]",
+      "signature_severity": "[\"Informational\"]",
+      "tag": "[\"Description_Generated_By_Proofpoint_Nexus\"]",
+      "created_at": "[\"2010_07_30\"]",
+      "updated_at": "[\"2019_07_26\"]"
+    },
+    "http": null,
+    "smtp": {
+      "helo": "client-3ba60001.example.int",
+      "mail_from": "<sender@example.com>",
+      "rcpt_to": [
+        "<recipient@example.com>"
+      ],
+      "anomaly_count": null
+    },
+    "email": {
+      "from_addr": "<sender@example.com>",
+      "to_addrs": [
+        "<recipient@example.com>"
+      ],
+      "status": "HEADER_DONE",
+      "attachments": null
+    },
+    "tls": null,
+    "smb": null,
+    "user_activity": null,
+    "mitre": null,
+    "compliance": {
+      "pci_dss": [],
+      "hipaa": [],
+      "nist_800_53": [],
+      "gdpr": [],
+      "tsc": [],
+      "gpg13": [],
+      "flowbits": []
+    }
+  }
+]

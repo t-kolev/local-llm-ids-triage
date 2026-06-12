@@ -1,0 +1,40 @@
+{
+  "alert_id": "1768134757.113599",
+  "timestamp": "2026-01-11 13:32:37.962000",
+  "location": "/var/log/suricata/eve.json",
+  "agent": {
+    "name": "vm_agent",
+    "ip": "10.0.2.15"
+  },
+  "rule": {
+    "id": "86601",
+    "level": 3,
+    "description": "Suricata: Alert - SURICATA SMB file overlap",
+    "groups": [
+      "ids",
+      "suricata"
+    ],
+    "fired_times": 70
+  },
+  "network": {
+    "event_type": "alert",
+    "proto": "TCP",
+    "app_proto": "smb",
+    "src_ip": "175.45.176.2",
+    "src_port": 7025,
+    "dest_ip": "149.171.126.17",
+    "dest_port": 445
+  },
+  "ids_alert": {
+    "signature": "SURICATA SMB file overlap",
+    "signature_id": 2225006,
+    "severity": 3,
+    "action": "allowed",
+    "category": "Generic Protocol Command Decode"
+  },
+  "smb": {
+    "dialect": "LANMAN2.1",
+    "command": "SMB1_COMMAND_READ_ANDX",
+    "filename": "\\spoolss"
+  }
+}

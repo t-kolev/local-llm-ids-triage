@@ -1,0 +1,7 @@
+cell,field,alpha,ci_low,ci_high,n_replicates,n_alerts_valid,note
+A,severity,1.0,1.0,1.0,3,77,
+A,recommended_action,0.7393,0.5565,0.8636,3,77,
+B,severity,0.6274,0.468,0.7554,3,77,
+B,recommended_action,0.5436,0.3905,0.6763,3,77,
+C,severity,0.9345,0.8652,0.9865,3,77,
+C,recommended_action,0.9213,0.8484,0.9688,3,77,

@@ -39,7 +39,7 @@ against the known ground truth of the public **UNSW-NB15** dataset.
  results/eval/.../seedN_summary.json   (precision / recall / F1 per run)
         │  src/evaluation/aggregate_metrics.py
         ▼
- results/tables/thesis_table_rq2|rq3.{csv,tex}   (the tables in the thesis)
+ results/tables/thesis_table_rq3.{csv,tex} + thesis_table_rq2_enriched.{csv,tex}   (the tables in the thesis)
 ```
 
 ---
@@ -48,7 +48,7 @@ against the known ground truth of the public **UNSW-NB15** dataset.
 
 | You need | Why | Required for |
 |---|---|---|
-| **Python 3.13** (3.10+ works) | runs all the scripts | everything |
+| **Python 3.13** (3.12+ required) | runs all the scripts | everything |
 | **Ollama** ([ollama.com](https://ollama.com)) | serves the local LLMs | running triage yourself |
 | ~16–40 GB GPU VRAM | the bigger models (qwen3:14b/32b) need a GPU | running large models |
 | **`data/NUSW-NB15_GT.csv`** (~86 MB) | ground-truth labels for evaluation | the evaluation step only |
@@ -218,8 +218,7 @@ cluster are in [`slurm/`](slurm/).
 | Stage | Research Q | What varies | Matrix | Script |
 |---|---|---|---|---|
 | **Stage 2** | RQ3 — which model? | the model (5 of them) | 5 models × 3 seeds | `slurm/stage2_run.sbatch` |
-| **Stage 3** | RQ2 — how much context? | view mode | 3 views × 3 seeds (qwen3) — **frozen** | `slurm/stage3_run.sbatch` |
-| **Stage 4** | RQ2 (enriched) | view mode, all models | 5 models × 3 views × 3 seeds = 45 | `slurm/stage4_run.sbatch` |
+| **Stage 4** | RQ2 — how much context? | view mode, all models | 5 models × 3 views × 3 seeds = 45 | `slurm/stage4_run.sbatch` |
 | **Stage 5** | prompt design | prompt arm A/B/C | 1 model × 3 arms × 3 seeds | `slurm/stage5_run.sbatch` |
 
 All stages hold everything else fixed (prompt v2 except Stage 5, temperature
@@ -278,17 +277,21 @@ python src/evaluation/aggregate_ablation_5_5.py     # Triaged/stage5 -> results/
 ## 5. From summaries to the thesis tables
 
 ```bash
-# RQ2 + RQ3 tables (Stage 2/3/4) — reads results/eval + alpha CSVs:
+# RQ2 + RQ3 tables (Stage 2 + Stage 4) — reads results/eval + alpha CSVs:
 python src/evaluation/aggregate_metrics.py
-#   -> results/tables/thesis_table_rq3.csv / .tex   (model comparison, RQ3)
-#   -> results/tables/thesis_table_rq2.csv / .tex   (view-mode comparison, RQ2)
+#   -> results/tables/thesis_table_rq3.csv / .tex            (model comparison, RQ3)
+#   -> results/tables/thesis_table_rq2_enriched.csv / .tex   (view-mode comparison, RQ2; needs results/eval/stage4)
 
 # Stratified analysis (signature-specificity split — a key thesis finding):
 python src/evaluation/stratified_analysis.py
 #   -> results/tables/stratified_results.csv
 
-# Inter-replicate agreement on any stage root:
+# Inter-replicate agreement (Krippendorff α).
+# From raw triage outputs:
 python src/evaluation/alpha_analysis.py --root Triaged/stage2 --out results/tables/stage2_alpha.csv
+# Or, without the bulky raw outputs, straight from the committed evaluator
+# details CSVs (identical scores — this is how stage4_alpha.csv is built):
+python src/evaluation/alpha_analysis.py --details-root results/eval/stage4 --out results/tables/stage4_alpha.csv
 ```
 
 ---
@@ -356,10 +359,8 @@ Thesis_clean/
 │   ├── eval/              per-run evaluation summaries (the reproducible results)
 │   └── tables/            thesis_table_*.{csv,tex}, stratified_results.csv, *_alpha.csv
 │
-├── slurm/                 ← HPC batch scripts for Stages 2–5
-├── docs/                  ← ARCHITECTURE.md, CHANGELOG.md, design logs
-├── tests/                 ← refactor / methodology checks
-└── archive/              ← superseded scripts (provenance only; see archive/README.md)
+├── slurm/                 ← HPC batch scripts (Stage 2 / 4 / 5)
+└── docs/                  ← ARCHITECTURE.md, CHANGELOG.md, design logs
 ```
 
 **Docs to read for depth (`docs/`):**

@@ -43,7 +43,8 @@ alert-generation infrastructure).
 │   │   ├── aggregate_metrics.py            # build the cross-model / view-mode tables
 │   │   ├── aggregate_ablation_5_5.py       # build the prompt-ablation table
 │   │   ├── alpha_analysis.py               # Krippendorff's alpha across seeds
-│   │   └── stratified_analysis.py          # results by signature specificity
+│   │   ├── stratified_analysis.py          # results by signature specificity
+│   │   └── case_volume_analysis.py         # case-load the policy gate would open per model
 │   └── iris/                           # DFIR-IRIS case creation
 │       ├── case_creation_policy.py         # deterministic case-creation gate
 │       ├── iris_reporter.py                # DFIR-IRIS case-bundle builder
@@ -54,15 +55,13 @@ alert-generation infrastructure).
 │   ├── alerts_curated_eval.json        # the 77-alert evaluation set (committed)
 │   ├── fewshot_candidate_pool.json     # candidate pool for the few-shot prompt arm
 │   ├── signature_specificity.json      # signature-specificity labels
-│   └── NUSW-NB15_GT.csv                # ground truth, 86 MB (→ TUB Cloud: [TUB_CLOUD_LINK])
+│   └── NUSW-NB15_GT.csv                # ground truth, 86 MB (→ TUB Cloud: https://tubcloud.tu-berlin.de/s/sNjnxNJk3a85ZPA)
 ├── prompts/                        # prompt-arm registry + few-shot exemplars
 ├── results/
 │   ├── eval/                           # archived per-run evaluation summaries (thesis record)
 │   └── tables/                         # aggregated thesis tables (CSV + LaTeX)
 ├── slurm/                          # SLURM scripts of the original cluster runs
 ├── docs/                           # pipeline.md, data.md, iris.md, infra.md + design logs
-├── tests/                          # refactor / methodology checks
-├── archive/                        # superseded earlier scripts (provenance only)
 ├── run_evaluator_batch.sh          # batch-evaluate all triage outputs into results/eval/
 ├── reproduce_results.sh            # rebuild + verify the thesis tables (no GPU; Tier 1 below)
 ├── triage_alerts.sh                # triage your own Wazuh alerts CSV in one command
@@ -72,7 +71,7 @@ alert-generation infrastructure).
 ```
 
 Raw pcap files and the bulky raw triage outputs are not in the repository
-(→ TUB Cloud: [TUB_CLOUD_LINK]).
+(→ TUB Cloud: https://tubcloud.tu-berlin.de/s/sNjnxNJk3a85ZPA).
 
 ## Getting the thesis results without re-running the pipeline
 
@@ -81,9 +80,21 @@ of that is required just to obtain or verify the thesis numbers — pick the
 tier that matches how deep you want to go:
 
 **Tier 0 — just read them.** The final tables are committed in
-`results/tables/`: `thesis_table_rq3.*` (Experiment 1, cross-model comparison), `thesis_table_rq2.*` (Experiment 2, view-mode ablation),
-`stratified_results.csv` (signature-specificity stratification), and the
-`stage*_alpha.csv` inter-replicate agreement files.
+`results/tables/`:
+
+- `thesis_table_rq3.*` — Experiment 1, cross-model comparison (Stage 2, RQ3).
+- `thesis_table_rq2_enriched.*` — Experiment 2, enriched view-mode ablation
+  (Stage 4, RQ2; qwen3:4b excluded — it returned no parseable verdicts in any
+  Stage 4 cell).
+- `stratified_results.csv` — signature-specificity stratification of RQ3.
+- `case_volume.csv` — case load the deterministic policy gate would open per model.
+- `stage2_alpha.csv`, `stage4_alpha.csv` — inter-replicate (Krippendorff α)
+  agreement for Stage 2 and Stage 4.
+
+The Stage 5 prompt-ablation table (Experiment 3) is committed alongside its
+per-seed evaluation summaries at
+[`results/eval/stage5/ablation_5_5_summary.csv`](results/eval/stage5/ablation_5_5_summary.csv)
+(with `ablation_5_5_alpha.csv` for the agreement scores).
 
 **Tier 1 — rebuild and verify the tables (no GPU, no model, no GT file).**
 The per-run evaluation summaries are committed under `results/eval/`, and the
@@ -96,7 +107,7 @@ it is byte-identical to the committed version:
 
 **Tier 2 — re-score the raw LLM outputs.** Download
 `Triaged_thesis_runs.tar.gz` and `data/NUSW-NB15_GT.csv` from TUB Cloud
-([TUB_CLOUD_LINK]), check them against the published checksums, extract the
+(https://tubcloud.tu-berlin.de/s/sNjnxNJk3a85ZPA), check them against the published checksums, extract the
 archive at the repository root, and re-run the evaluator over every raw triage
 JSON:
 
@@ -118,7 +129,7 @@ steps below; the original cluster runs are in `slurm/` and documented in
 ## Quick-start: reproducing the thesis results
 
 > **If you only want to verify the evaluation results, you need:
-> `data/wazuh_alerts.csv`, `data/NUSW-NB15_GT.csv`, Python 3.10+, and Ollama.
+> `data/wazuh_alerts.csv`, `data/NUSW-NB15_GT.csv`, Python 3.12+, and Ollama.
 > DFIR-IRIS is not required for Steps 1–10.** (Shortcut: see
 > ["Getting the thesis results without re-running the pipeline"](#getting-the-thesis-results-without-re-running-the-pipeline)
 > above — `./reproduce_results.sh` rebuilds and verifies the thesis tables
@@ -131,12 +142,12 @@ All commands run from the repository root.
 Creates an isolated environment with the packages the pipeline needs
 (evaluation and aggregation use pandas/numpy; see `requirements.txt`).
 
-Check your Python version first — it must be 3.10 or newer. On macOS the
+Check your Python version first — it must be 3.12 or newer. On macOS the
 system Python is too old; install a current one with Homebrew
 (`brew install python`) or pyenv.
 
 ```bash
-python3 --version    # must print 3.10 or higher
+python3 --version    # must print 3.12 or higher
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
@@ -184,7 +195,22 @@ The 14B/32B/20B models are several GB each; allow time to download. The thesis
 experiments ran on the TU Berlin GPU cluster; on a CPU-only machine
 the same results are reproducible but each run takes much longer — expect tens
 of minutes to hours per model for the 77-alert set, depending on model size.
-For a first smoke test, `qwen3:4b` alone is enough.
+
+**Start with the smallest model.** Whatever machine you have, pull `qwen3:4b`
+first and run one experiment (Step 8) end to end with just that tag — it is the
+fastest way to confirm the whole pipeline works (Ollama → triage → evaluator)
+before committing hours to the larger models. How far you go beyond that depends
+on your hardware:
+
+| Your machine | Practical recommendation |
+|---|---|
+| Laptop / CPU-only, ≤16 GB RAM | `qwen3:4b` (and maybe `gemma4:e4b`) to validate the pipeline; the larger models will run but each can take hours |
+| Workstation with a recent GPU (≥16 GB VRAM) | `qwen3:4b` / `qwen3:14b` / `gpt-oss:20b` are comfortable; `qwen3:32b` needs ~24 GB VRAM |
+| **TU Berlin GPU cluster (recommended for the full matrix)** | run all five models, including `qwen3:32b`, via the SLURM scripts — see ["Running on a GPU cluster (SLURM)"](#running-on-a-gpu-cluster-slurm) below |
+
+If you have access to the TU Berlin HPC (or any A100-class cluster), that is the
+recommended way to reproduce the **full** five-model results; the larger models
+are slow or impractical on a personal machine.
 
 Success looks like: `ollama list` shows all five tags.
 
@@ -219,7 +245,7 @@ If this fails: check for trailing spaces or stray quotes in the `.env` values.
 
 Two files are required: `data/wazuh_alerts.csv` (committed in this repository)
 and `data/NUSW-NB15_GT.csv` (86 MB, too large to commit). Download the ground
-truth from TUB Cloud ([TUB_CLOUD_LINK]) or from the official UNSW-NB15 page,
+truth from TUB Cloud (https://tubcloud.tu-berlin.de/s/sNjnxNJk3a85ZPA) or from the official UNSW-NB15 page,
 and place it at `data/NUSW-NB15_GT.csv`.
 
 Background: `wazuh_alerts.csv` was generated by replaying UNSW-NB15 pcap
@@ -312,7 +338,9 @@ If this fails: verify the model tag was pulled (`ollama list`) and that
 Measures the effect of grounding level by re-running triage with each of the
 three views. The thesis crossed all five models with all three modes
 (`slurm/stage4_run.sbatch`); the loop below shows one model — substitute any
-tag from Step 3.
+tag from Step 3. (qwen3:4b ran but is dropped from the published Stage 4 table
+— it returned no parseable verdicts in any cell; see
+`thesis_table_rq2_enriched`.)
 
 ```bash
 MODEL=qwen3:14b; SAFE=${MODEL//:/_}
@@ -366,6 +394,38 @@ If this fails: the registry must exist at `prompts/ablation_5_5_prompts.json`
 (it is committed); a `KeyError`/choices error on `--prompt-version` means the
 registry was not found or was modified.
 
+### Optional analysis — Case-volume / policy-gate load
+
+Reports, per model, how many DFIR-IRIS cases the deterministic case-creation
+gate (`src/iris/case_creation_policy.py`) would open across the cross-model
+runs, how many land on ground-truth-positive alerts, and the severity mix of
+the cases opened for unconfirmed alerts. No model inference is involved — it is
+a deterministic function of the already-logged triage verdicts, so it needs no
+GPU. It does need the raw cross-model triage outputs under `Triaged/stage2/`
+(from the Tier 2 archive `Triaged_thesis_runs.tar.gz`) and a per-seed details
+CSV, which is committed under `results/eval/` (regenerated by
+`run_evaluator_batch.sh`).
+
+```bash
+python src/evaluation/case_volume_analysis.py \
+  --triage-root Triaged/stage2 \
+  --gt-details results/eval/stage2/gemma4_e4b/seed1_details.csv \
+  --out results/tables/case_volume.csv
+```
+
+All three flags default to exactly the values above, so a bare
+`python src/evaluation/case_volume_analysis.py` works once the Tier 2 archive
+has been extracted.
+
+Success looks like: one row per model written to `results/tables/case_volume.csv`
+(cases opened per run, share on ground-truth positives, and severity
+breakdown). Compare against the case-volume discussion in the thesis.
+
+If this fails: `FileNotFoundError` on `Triaged/stage2/...` means the Tier 2
+archive has not been extracted; the `--gt-details` CSV must exist (run
+`run_evaluator_batch.sh`, or use any committed `seed1_details.csv` under
+`results/eval/stage2/`).
+
 ### Step 11 — DFIR-IRIS case creation (optional, requires Docker)
 
 See [`docs/iris.md`](docs/iris.md) for full setup. Short version: DFIR-IRIS is
@@ -387,6 +447,62 @@ an existing result file into IRIS without re-running the model:
 python src/iris/create_iris_cases_from_triaged_json.py Triaged/local/triage_qwen3_14b.json \
   --customer-id 1
 ```
+
+## Running on a GPU cluster (SLURM)
+
+The full five-model matrix — and especially `qwen3:32b` — is slow or
+impractical on a personal machine, so the thesis runs were done on the TU Berlin
+HPC cluster (SLURM scheduler, A100 GPUs, Ollama served from a Singularity
+container). The exact batch scripts used are committed under `slurm/`, one per
+experiment:
+
+| Script | Experiment | Matrix |
+|---|---|---|
+| `slurm/stage2_run.sbatch` | Experiment 1 — cross-model (RQ3) | 5 models × 3 seeds, fixed prompt v2 / STANDARD / T=0.3 |
+| `slurm/stage4_run.sbatch` | Experiment 2 — view-mode ablation (RQ2) | 5 models × 3 views × 3 seeds |
+| `slurm/stage5_run.sbatch` | Experiment 3 — prompt ablation | gemma4:e4b × 3 arms × 3 seeds |
+
+Each script is a self-contained job: it starts Ollama inside the Singularity
+container, waits until the `/api/tags` endpoint answers, `ollama pull`s the
+model for that array task, then runs the three seed replicates sequentially and
+writes the raw triage JSON under `Triaged/<stage>/`.
+
+**How a model is selected.** `stage2_run.sbatch` is a SLURM *job array* — the
+array index picks the model:
+
+```text
+0 qwen3:4b   1 qwen3:14b   2 gemma4:e4b   3 qwen3:32b   4 gpt-oss:20b
+```
+
+```bash
+sbatch slurm/stage2_run.sbatch                 # default #SBATCH --array=3-4 → only qwen3:32b + gpt-oss:20b
+sbatch --array=0-4 slurm/stage2_run.sbatch     # the full five-model matrix
+sbatch --array=0   slurm/stage2_run.sbatch     # a single model (smoke test on the cluster)
+```
+
+**Before you submit — adapt these to your account** (the committed scripts hold
+the original author's paths). In each `.sbatch` edit:
+
+- the `#SBATCH --output=` / `--error=` log paths,
+- the `BASE_DIR` / `PROJECT_DIR` variables near the top (they point at
+  `$HOME/Master_Arbeit/...`),
+- the partition / GPU request (`#SBATCH --partition=gpu_short`,
+  `--gres=gpu:a100:1`) to match your cluster's queues,
+- and make sure the Ollama Singularity image (`ollama.sif`) and a writable
+  `ollama_models` directory exist at the paths the script expects (the compute
+  node needs internet for `ollama pull`, or the models must be pre-pulled once on
+  a login/transfer node).
+
+After the jobs finish, copy `Triaged/` back to your workstation (or stay on the
+cluster) and run the same evaluation/aggregation steps as the local path —
+`./run_evaluator_batch.sh` then `./reproduce_results.sh` (Tier 2 → Tier 1) — to
+turn the raw outputs into the thesis tables. The evaluation and aggregation are
+CPU-only and need no GPU.
+
+> If you do **not** have cluster access, you can still reproduce everything on a
+> single machine: use `qwen3:4b` for a fast end-to-end check, add the mid-size
+> models if your GPU/RAM allows, and rely on Tier 0/1 (committed results) for the
+> numbers you cannot regenerate locally.
 
 ## Triaging your own alerts
 
@@ -413,5 +529,5 @@ cases); results land in `Triaged/local/`.
 | `urllib.error.URLError: Connection refused` on triage | Ollama is not running, or `OLLAMA_URL` points to the wrong host/port | Start `ollama serve`; confirm `curl http://localhost:11434` answers; check `.env` |
 | `ssl.SSLCertVerificationError` when creating IRIS cases | The local IRIS instance uses a self-signed certificate | Set `IRIS_VERIFY_TLS=false` in `.env` (local use only — see docs/iris.md) |
 | `Parsed 0 alerts` or `KeyError: '_source.id'` in Step 6 | `wazuh_alerts.csv` is empty, truncated, or not the canonical export | Re-download from TUB Cloud; Step 6 must report "Parsed 7492 alerts" |
-| `SyntaxError` / `TypeError` on union type hints (`int \| None`) at startup | Python older than 3.10 | Install Python 3.10+ (macOS: `brew install python`), recreate the venv |
+| `SyntaxError` at startup (union type hints `int \| None`, or `f-string expression part cannot include a backslash` in `aggregate_metrics.py`) | Python older than 3.12 | Install Python 3.12+ (macOS: `brew install python`), recreate the venv |
 | Evaluator prints all-zero metrics | Ground-truth file missing or wrong path | Confirm `data/NUSW-NB15_GT.csv` exists; pass `--gt-csv` explicitly |

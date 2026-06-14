@@ -1,0 +1,18 @@
+Loaded raw alerts: 7491
+Loaded triage records: 77
+Joined triage records to alert rows: 77
+Loaded GT rows: 174347
+Match mode: flow_primary  tolerance: 10 s
+
+Alert-level confusion: TP=10 FP=20 FN=3 TN=44
+Precision=0.3333 Recall=0.7692 F1=0.4651 Accuracy=0.7013
+
+GT rows matched by any raw alert: 0
+GT rows matched by any triaged alert: 0
+GT rows matched by positive triaged alerts: 0
+GT rows matched by negative triaged alerts: 0
+GT rows missed by the agent among triaged alerts: 0
+
+Wrote alert details to: Eval/stage4/FULL/gemma4_e4b/seed3_details.csv
+Wrote missed GT rows to: Eval/stage4/FULL/gemma4_e4b/seed3_missed.csv
+Wrote summary JSON to: Eval/stage4/FULL/gemma4_e4b/seed3_summary.json

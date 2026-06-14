@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # =================================================================
-# Run evaluate_triage_against_gt.py on every surviving cell of
-# Stage 2 + Stage 3 (excluding AUTO and excluding the broken
-# MINIMAL/qwen3_4b cell). Writes per-replicate summary JSONs into
+# Run evaluate_triage_against_gt.py on every cell of Stage 2
+# (model ablation, RQ3) and Stage 4 (enriched view-mode ablation,
+# RQ2). Writes per-replicate summary JSONs into
 # Eval/<stage>/<cell>/<seedN>_summary.json
 # =================================================================
 
@@ -50,29 +50,6 @@ for triage in Triaged/stage2/*/triage_*.json; do
 done
 
 echo ""
-echo "=== Stage 3 (RQ2) — MINIMAL/STANDARD/FULL × qwen3:14b, qwen3:4b ==="
-# Skip: AUTO entirely (= STANDARD on this eval set), and MINIMAL/qwen3_4b (broken)
-for view in MINIMAL STANDARD FULL; do
-    for model_dir in Triaged/stage3/$view/qwen3_14b Triaged/stage3/$view/qwen3_4b; do
-        [ -d "$model_dir" ] || continue
-        model=$(basename "$model_dir")
-        # Skip the known-broken cell
-        if [ "$view" = "MINIMAL" ] && [ "$model" = "qwen3_4b" ]; then
-            echo "  $view / $model — SKIPPED (Ollama-layer failure)"
-            continue
-        fi
-        for triage in "$model_dir"/triage_*.json; do
-            [ -e "$triage" ] || continue
-            fname=$(basename "$triage" .json)
-            seed=$(echo "$fname" | grep -oE 'seed[0-9]+' | head -1)
-            out="$EVAL_ROOT/stage3/$view/$model/${seed}_summary.json"
-            echo "  $view / $model / $seed"
-            eval_one "$triage" "$out"
-        done
-    done
-done
-
-echo ""
 echo "=== Stage 4 (RQ2 enriched) — MINIMAL/STANDARD/FULL × all 5 models ==="
 # Fresh full grid; auto-discover every view/model present (no skips).
 for view_dir in Triaged/stage4/*; do
@@ -96,7 +73,6 @@ echo ""
 echo "=== Inter-replicate agreement (Krippendorff alpha) ==="
 # Regenerate alpha CSVs so they include any newly added models/cells.
 [ -d Triaged/stage2 ] && python3 src/evaluation/alpha_analysis.py --root Triaged/stage2 --out results/tables/stage2_alpha.csv || true
-[ -d Triaged/stage3 ] && python3 src/evaluation/alpha_analysis.py --root Triaged/stage3 --out results/tables/stage3_alpha.csv || true
 [ -d Triaged/stage4 ] && python3 src/evaluation/alpha_analysis.py --root Triaged/stage4 --out results/tables/stage4_alpha.csv || true
 
 echo ""

@@ -9,11 +9,11 @@
 #SBATCH --error=/home/users/t/tsvetan_k/Master_Arbeit/logs/stage4_%A_%a.err
 #SBATCH --array=0-14
 # =================================================================
-# Stage 4 — Enriched view-mode ablation across ALL FIVE models.
+# Stage 4 — Enriched view-mode ablation across ALL FIVE models (answers RQ2).
 # Fresh, fully comparable grid: 5 models x 3 views x 3 replicates = 45 runs.
 # Uses the refactored agent_view (FULL = topology + port-hints + batch
-# frequency enrichment). Supersedes Stage 3 for RQ2; Stage 3 is kept
-# FROZEN so old vs new results never mix (Stage 4 writes a new root).
+# frequency enrichment). This is the canonical view-mode ablation reported in
+# the thesis (Table thesis_table_rq2_enriched).
 #
 # Array index = model_idx*3 + view_idx :
 #   models: 0 qwen3:4b  1 qwen3:14b  2 gemma4:e4b  3 qwen3:32b  4 gpt-oss:20b

@@ -4,15 +4,15 @@ Aggregate per-replicate evaluator summaries + alpha CSVs into thesis tables.
 
 Reads:
     results/eval/stage2/<model>/seed{N}_summary.json
-    results/eval/stage3/<view>/<model>/seed{N}_summary.json
+    results/eval/stage4/<view>/<model>/seed{N}_summary.json
     results/tables/stage2_alpha.csv
-    results/tables/stage3_alpha.csv
+    results/tables/stage4_alpha.csv
 
 Writes:
-    results/tables/thesis_table_rq3.csv   # Stage 2: model comparison under fixed config
-    results/tables/thesis_table_rq2.csv   # Stage 3: view-mode comparison on each model
-    results/tables/thesis_table_rq3.tex   # LaTeX booktabs version of RQ3 table
-    results/tables/thesis_table_rq2.tex   # LaTeX booktabs version of RQ2 table
+    results/tables/thesis_table_rq3.csv            # Stage 2: model comparison under fixed config
+    results/tables/thesis_table_rq2_enriched.csv   # Stage 4: view-mode ablation, all 5 models
+    results/tables/thesis_table_rq3.tex            # LaTeX booktabs version of RQ3 table
+    results/tables/thesis_table_rq2_enriched.tex   # LaTeX booktabs version of the Stage 4 table
 
 Usage (run from the repository root):
     python3 src/aggregate_metrics.py
@@ -30,19 +30,22 @@ from typing import Any
 
 EVAL_ROOT     = Path("results/eval")
 STAGE2_ALPHA  = Path("results/tables/stage2_alpha.csv")
-STAGE3_ALPHA  = Path("results/tables/stage3_alpha.csv")
 STAGE4_ALPHA  = Path("results/tables/stage4_alpha.csv")
 
 OUT_RQ3_CSV   = Path("results/tables/thesis_table_rq3.csv")
-OUT_RQ2_CSV   = Path("results/tables/thesis_table_rq2.csv")
 OUT_RQ2E_CSV  = Path("results/tables/thesis_table_rq2_enriched.csv")   # Stage 4: all 5 models x views
 OUT_RQ3_TEX   = Path("results/tables/thesis_table_rq3.tex")
-OUT_RQ2_TEX   = Path("results/tables/thesis_table_rq2.tex")
 OUT_RQ2E_TEX  = Path("results/tables/thesis_table_rq2_enriched.tex")
 
 # Models present in the ORIGINAL thesis run; anything else is a later addition.
 # Used to tag each row's cohort so new results are distinguishable from old.
 ORIGINAL_MODELS = {"gemma4_e4b", "qwen3_14b", "qwen3_4b"}
+
+# Cells excluded from the Stage 4 (view-mode, RQ2) table only. qwen3_4b produced
+# zero positive verdicts in every Stage 4 cell (TP=FP=0 across all 3 views × 3
+# seeds) — a serving/parse failure of the small model under the enriched prompt,
+# not a genuine result. It remains valid in the Stage 2 (RQ3) table.
+STAGE4_EXCLUDE_MODELS = {"qwen3_4b"}
 
 
 def cohort(model: str) -> str:
@@ -61,17 +64,6 @@ def collect_stage2() -> dict[str, list[dict]]:
     for path in sorted(root.glob("*/seed*_summary.json")):
         model = path.parent.name
         cells[model].append(load_summary(path))
-    return cells
-
-
-def collect_stage3() -> dict[tuple[str, str], list[dict]]:
-    """Returns {(view, model): [summary_per_seed, ...]}."""
-    cells: dict[tuple[str, str], list[dict]] = defaultdict(list)
-    root = EVAL_ROOT / "stage3"
-    for path in sorted(root.glob("*/*/seed*_summary.json")):
-        model = path.parent.name
-        view  = path.parent.parent.name
-        cells[(view, model)].append(load_summary(path))
     return cells
 
 
@@ -228,71 +220,16 @@ Model & TP & FP & FN & TN & Precision & Recall & F1 & $\alpha_{sev}$ \\
     print(f"Wrote {OUT_RQ3_TEX}")
 
 
-def write_rq2_table(stage3: dict, alpha: dict) -> None:
-    """Stage 3 / RQ2: one row per (view, model)."""
-    rows = []
-    for (view, model) in sorted(stage3.keys()):
-        summaries = stage3[(view, model)]
-        m = metrics_from_summaries(summaries)
-        alpha_label = f"{view}/{model}"
-        alpha_cell = alpha.get(alpha_label, {})
-        rows.append({
-            "view": view,
-            "model": model,
-            "n_seeds": len(summaries),
-            "tp":         fmt_mean_std(m["tp"], digits=1),
-            "fp":         fmt_mean_std(m["fp"], digits=1),
-            "fn":         fmt_mean_std(m["fn"], digits=1),
-            "tn":         fmt_mean_std(m["tn"], digits=1),
-            "precision":  fmt_mean_std(m["precision"]),
-            "recall":     fmt_mean_std(m["recall"]),
-            "f1":         fmt_mean_std(m["f1"]),
-            "accuracy":   fmt_mean_std(m["accuracy"]),
-            "alpha_severity": fmt_alpha(alpha_cell.get("severity")),
-            "alpha_action":   fmt_alpha(alpha_cell.get("recommended_action")),
-        })
-
-    with OUT_RQ2_CSV.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
-        w.writeheader()
-        w.writerows(rows)
-    print(f"Wrote {OUT_RQ2_CSV}")
-
-    with OUT_RQ2_TEX.open("w") as f:
-        f.write(r"""\begin{table}[ht]
-\centering
-\caption{Stage 3 — RQ2 view-mode ablation (v2 prompt, $T=0.3$,
-$n=3$ replicates per cell except where noted). The MINIMAL/qwen3:4b cell
-was excluded due to a serving-layer failure unrelated to model behaviour.
-AUTO is omitted because it coincided with STANDARD on the eval set.}
-\label{tab:rq2}
-\begin{tabular}{llrrrrrrrr}
-\toprule
-View & Model & TP & FP & FN & TN & Precision & Recall & F1 & $\alpha_{sev}$ \\
-\midrule
-""")
-        prev_view = None
-        for r in rows:
-            view_cell = r["view"] if r["view"] != prev_view else ""
-            prev_view = r["view"]
-            note = "" if r["n_seeds"] == 3 else f" ($n={r['n_seeds']}$)"
-            f.write(f"{view_cell} & "
-                    f"{r['model'].replace('_', r'\\_')}{note} & "
-                    f"{r['tp']} & {r['fp']} & {r['fn']} & {r['tn']} & "
-                    f"{r['precision']} & {r['recall']} & {r['f1']} & "
-                    f"{r['alpha_severity']} \\\\\n")
-        f.write(r"""\bottomrule
-\end{tabular}
-\end{table}
-""")
-    print(f"Wrote {OUT_RQ2_TEX}")
-
-
 def write_rq2_enriched_table(stage4: dict, alpha: dict) -> None:
-    """Stage 4 / RQ2 (enriched, all 5 models): one row per (view, model), with cohort."""
+    """Stage 4 / RQ2 (enriched view-mode ablation): one row per (view, model).
+
+    Models in STAGE4_EXCLUDE_MODELS are dropped (see the constant for why).
+    """
     rows = []
     for (view, model) in sorted(stage4.keys(),
                                 key=lambda vm: (vm[0], cohort(vm[1]) == "new", vm[1])):
+        if model in STAGE4_EXCLUDE_MODELS:
+            continue
         summaries = stage4[(view, model)]
         m = metrics_from_summaries(summaries)
         alpha_cell = alpha.get(f"{view}/{model}", {})
@@ -322,10 +259,11 @@ def write_rq2_enriched_table(stage4: dict, alpha: dict) -> None:
     with OUT_RQ2E_TEX.open("w") as f:
         f.write(r"""\begin{table}[ht]
 \centering
-\caption{Stage 4 — RQ2 enriched view-mode ablation across all five models
+\caption{Stage 4 — RQ2 enriched view-mode ablation
 (v2 prompt, $T=0.3$, $n=3$ replicates per cell; FULL = topology + port-hints
 + batch-frequency enrichment). $^{\dagger}$ marks models added after the
-original evaluation.}
+original evaluation. qwen3:4b is excluded: it returned zero positive verdicts
+in every cell (a serving/parse failure of the small model, not a result).}
 \label{tab:rq2-enriched}
 \begin{tabular}{llrrrrrrrr}
 \toprule
@@ -352,10 +290,8 @@ View & Model & TP & FP & FN & TN & Precision & Recall & F1 & $\alpha_{sev}$ \\
 
 def main() -> None:
     stage2 = collect_stage2()
-    stage3 = collect_stage3()
     stage4 = collect_stage4()
     alpha2 = load_alpha(STAGE2_ALPHA)
-    alpha3 = load_alpha(STAGE3_ALPHA)
     alpha4 = load_alpha(STAGE4_ALPHA)
 
     if not stage2:
@@ -363,12 +299,9 @@ def main() -> None:
                          "did you run run_evaluator_batch.sh first?")
 
     print(f"Found Stage 2 cells: {sorted(stage2.keys())}")
-    print(f"Found Stage 3 cells: {sorted(stage3.keys())}")
     print(f"Found Stage 4 cells: {sorted(stage4.keys())}\n")
 
     write_rq3_table(stage2, alpha2)
-    print()
-    write_rq2_table(stage3, alpha3)
     if stage4:
         print()
         write_rq2_enriched_table(stage4, alpha4)

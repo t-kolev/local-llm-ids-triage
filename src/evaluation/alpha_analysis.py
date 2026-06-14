@@ -6,9 +6,17 @@ Computes inter-replicate agreement (ordinal alpha) on `severity` and
 `recommended_action` across the 3 replicate runs of each (model/view) cell.
 Reports point estimates + bootstrap 95% CIs.
 
+Two input sources are supported:
+  --root          raw triage outputs (Triaged/<stage>/.../triage_*.json)
+  --details-root  committed evaluator details (results/eval/<stage>/.../seed*_details.csv)
+
+The details CSVs carry the same per-alert `severity` and `action` (=
+recommended_action type), so the agreement scores are identical to the raw-JSON
+path — use it to (re)generate an alpha table without the bulky raw outputs.
+
 Usage (run from the repository root):
     python src/evaluation/alpha_analysis.py --root Triaged/stage2 --out results/tables/stage2_alpha.csv
-    python src/evaluation/alpha_analysis.py --root Triaged/stage3 --out results/tables/stage3_alpha.csv
+    python src/evaluation/alpha_analysis.py --details-root results/eval/stage4 --out results/tables/stage4_alpha.csv
 
 Install dependencies first:
     pip install krippendorff numpy pandas
@@ -16,6 +24,7 @@ Install dependencies first:
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -50,6 +59,23 @@ def load_replicate(path: Path) -> dict[str, dict]:
     if isinstance(data, list):
         return {rec["meta"]["alert_id"]: rec.get("triage", {}) for rec in data}
     return {k: v.get("triage", {}) for k, v in data.items()}
+
+
+def load_replicate_from_details(path: Path) -> dict[str, dict]:
+    """Load one evaluator seed*_details.csv → {alert_id: triage-like dict}.
+
+    Mirrors the shape produced by load_replicate so build_reliability_matrix
+    works unchanged: `severity` is a string, `recommended_action` is a
+    {type: ...} dict.
+    """
+    out: dict[str, dict] = {}
+    with path.open(newline="") as f:
+        for row in csv.DictReader(f):
+            out[row["alert_id"]] = {
+                "severity": row.get("severity"),
+                "recommended_action": {"type": row.get("action")},
+            }
+    return out
 
 
 def build_reliability_matrix(replicates, field, mapping):
@@ -127,9 +153,9 @@ def discover_cells(root: Path):
     Discover replicate cells under `root`. Supports two layouts:
 
       Stage 2 (flat):   root/<model>/triage_*.json
-      Stage 3 (nested): root/<view>/<model>/triage_*.json
+      Stage 4 (nested): root/<view>/<model>/triage_*.json
 
-    Cell name is the deepest directory containing replicates. For Stage 3
+    Cell name is the deepest directory containing replicates. For Stage 4
     cells, the cell label becomes "<view>/<model>" so different models under
     the same view stay separate.
     """
@@ -137,8 +163,24 @@ def discover_cells(root: Path):
     # depth-1: root/<X>/triage_*.json  (Stage 2)
     for path in sorted(root.glob("*/triage_*.json")):
         cells[path.parent.name].append(path)
-    # depth-2: root/<X>/<Y>/triage_*.json  (Stage 3)
+    # depth-2: root/<X>/<Y>/triage_*.json  (Stage 4)
     for path in sorted(root.glob("*/*/triage_*.json")):
+        label = f"{path.parent.parent.name}/{path.parent.name}"
+        cells[label].append(path)
+    return {k: sorted(v) for k, v in cells.items() if len(v) >= 2}
+
+
+def discover_cells_details(root: Path):
+    """Discover replicate cells from evaluator seed*_details.csv files.
+
+    Same two layouts as discover_cells:
+      Stage 2 (flat):   root/<model>/seed*_details.csv
+      Stage 4 (nested): root/<view>/<model>/seed*_details.csv
+    """
+    cells = defaultdict(list)
+    for path in sorted(root.glob("*/seed*_details.csv")):
+        cells[path.parent.name].append(path)
+    for path in sorted(root.glob("*/*/seed*_details.csv")):
         label = f"{path.parent.parent.name}/{path.parent.name}"
         cells[label].append(path)
     return {k: sorted(v) for k, v in cells.items() if len(v) >= 2}
@@ -146,21 +188,33 @@ def discover_cells(root: Path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", type=Path, required=True,
-                    help="e.g. Triaged/stage2 or Triaged/stage3")
+    ap.add_argument("--root", type=Path, default=None,
+                    help="raw triage outputs, e.g. Triaged/stage2 or Triaged/stage4")
+    ap.add_argument("--details-root", type=Path, default=None,
+                    help="committed evaluator details, e.g. results/eval/stage4")
     ap.add_argument("--out", type=Path, required=True,
                     help="output CSV path")
     ap.add_argument("--bootstrap", type=int, default=1000)
     args = ap.parse_args()
 
-    cells = discover_cells(args.root)
+    if (args.root is None) == (args.details_root is None):
+        raise SystemExit("Provide exactly one of --root or --details-root")
+
+    if args.details_root is not None:
+        cells = discover_cells_details(args.details_root)
+        load = load_replicate_from_details
+        source = args.details_root
+    else:
+        cells = discover_cells(args.root)
+        load = load_replicate
+        source = args.root
     if not cells:
-        raise SystemExit(f"No replicate cells found under {args.root}")
+        raise SystemExit(f"No replicate cells found under {source}")
 
     rows = []
     for cell, paths in cells.items():
         print(f"\n[{cell}]  {len(paths)} replicates")
-        replicates = [load_replicate(p) for p in paths]
+        replicates = [load(p) for p in paths]
         for field, mapping in [
             ("severity", SEVERITY_INDEX),
             ("recommended_action", ACTION_INDEX),

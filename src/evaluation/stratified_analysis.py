@@ -3,10 +3,11 @@ Stratified triage evaluation by Suricata signature specificity.
 
 Reads pre-evaluated per-alert details CSVs from results/eval/ and computes
 confusion matrix metrics separately for high-specificity and low-specificity
-alert strata. The data sources mirror Table 5.3 (RQ3):
-  - gemma4_e4b : results/eval/stage2/gemma4_e4b/   (v2 prompt)
-  - qwen3_14b  : results/eval/stage3/STANDARD/qwen3_14b/
-  - qwen3_4b   : results/eval/stage3/STANDARD/qwen3_4b/
+alert strata. The data sources mirror Table 5.3 (RQ3); all models read from the Stage 2
+model-ablation matrix (STANDARD view, v2 prompt):
+  - gemma4_e4b : results/eval/stage2/gemma4_e4b/
+  - qwen3_14b  : results/eval/stage2/qwen3_14b/
+  - qwen3_4b   : results/eval/stage2/qwen3_4b/
 
 Each seed directory contains seedN_details.csv with one row per alert and
 columns including: alert_id, confusion (TP/FP/FN/TN), signature.
@@ -180,12 +181,12 @@ def main():
     print(f"Loaded {len(sig_stratum)} signature → stratum mappings")
 
     # Model → seed CSV directory mapping that reproduces Table 5.3 (RQ3).
-    # New models (qwen3:32b, gpt-oss:20b) run in the Stage 2 model-ablation
-    # matrix, so they live under stage2/<safe_model> like gemma4_e4b.
+    # Every model lives under the Stage 2 model-ablation matrix
+    # (stage2/<safe_model>), all evaluated under the fixed STANDARD/v2 config.
     model_dirs = {
         "gemma4_e4b": os.path.join(args.eval_dir, "stage2", "gemma4_e4b"),
-        "qwen3_14b":  os.path.join(args.eval_dir, "stage3", "STANDARD", "qwen3_14b"),
-        "qwen3_4b":   os.path.join(args.eval_dir, "stage3", "STANDARD", "qwen3_4b"),
+        "qwen3_14b":  os.path.join(args.eval_dir, "stage2", "qwen3_14b"),
+        "qwen3_4b":   os.path.join(args.eval_dir, "stage2", "qwen3_4b"),
         "qwen3_32b":  os.path.join(args.eval_dir, "stage2", "qwen3_32b"),
         "gpt-oss_20b": os.path.join(args.eval_dir, "stage2", "gpt-oss_20b"),
     }

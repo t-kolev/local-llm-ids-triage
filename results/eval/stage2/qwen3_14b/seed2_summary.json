@@ -12,8 +12,8 @@
       "Investigate"
     ],
     "fp_threshold": 50.0,
-    "match_mode": "bidirectional",
-    "time_tolerance_seconds": 2.0
+    "match_mode": "flow_primary",
+    "tolerance_seconds": 10
   },
   "counts": {
     "raw_alerts_loaded": 7491,
@@ -21,13 +21,13 @@
     "triage_records_joined_to_alerts": 77,
     "triage_records_missing_alert_row": 0,
     "gt_rows_loaded": 174347,
-    "gt_rows_matched_by_any_raw_alert": 139,
-    "gt_rows_matched_by_any_triaged_alert": 10,
-    "gt_rows_matched_by_positive_triaged_alert": 10,
+    "gt_rows_matched_by_any_raw_alert": 0,
+    "gt_rows_matched_by_any_triaged_alert": 0,
+    "gt_rows_matched_by_positive_triaged_alert": 0,
     "gt_rows_matched_by_negative_triaged_alert": 0,
     "gt_rows_missed_by_agent_given_triaged_alert": 0,
-    "gt_rows_matched_by_raw_alert_but_not_triaged": 129,
-    "gt_rows_not_matched_by_any_raw_alert": 174208
+    "gt_rows_matched_by_raw_alert_but_not_triaged": 0,
+    "gt_rows_not_matched_by_any_raw_alert": 174347
   },
   "alert_level_confusion_matrix": {
     "TP": 13,

@@ -14,10 +14,12 @@
 #
 # Rebuilt here:
 #   results/tables/thesis_table_rq3.{csv,tex}    (src/evaluation/aggregate_metrics.py)
-#   results/tables/thesis_table_rq2.{csv,tex}    (src/evaluation/aggregate_metrics.py)
 #   results/tables/stratified_results.csv        (src/evaluation/stratified_analysis.py)
-# Not rebuilt (need the raw Triaged/ outputs — Tier 2):
-#   results/tables/stage2_alpha.csv, stage3_alpha.csv
+# Committed but NOT rebuilt by this script (need the raw Triaged/ outputs — Tier 2):
+#   results/tables/thesis_table_rq2_enriched.{csv,tex}  (Stage 4 view-mode ablation)
+#   results/tables/case_volume.csv                       (policy-gate case load)
+#   results/tables/stage2_alpha.csv                      (inter-replicate agreement)
+#   results/eval/stage5/ablation_5_5_summary.csv         (Stage 5 prompt ablation)
 # =================================================================
 
 set -e
@@ -26,7 +28,6 @@ set -e
 cd "$(dirname "$0")"
 
 REBUILT="thesis_table_rq3.csv thesis_table_rq3.tex
-         thesis_table_rq2.csv thesis_table_rq2.tex
          stratified_results.csv"
 
 # 1. Keep a reference copy of the committed tables.

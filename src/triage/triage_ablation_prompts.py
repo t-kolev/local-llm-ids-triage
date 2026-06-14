@@ -207,7 +207,7 @@ SYSTEM_PROMPTS: dict[str, str] = {
 # ── prompt-ablation arms (A/B/C) ──────────────────────────────────────────────
 # Loaded from the auditable registry built by build_ablation_5_5_prompts.py.
 # Arm A is byte-identical to v1; B and C are derived/assembled there. Loading is
-# additive: it does not change v1/v2, so existing stage2/stage3 runs are
+# additive: it does not change v1/v2, so existing stage2/stage4 runs are
 # unaffected. PROMPT_SHA256 lets each run record exactly which prompt it used.
 PROMPT_SHA256: dict[str, str] = {}
 _REGISTRY_PATH = Path(__file__).resolve().parents[2] / "prompts" / "ablation_5_5_prompts.json"
@@ -272,7 +272,7 @@ def call_ollama(payload_json: str, model: str, system_prompt: str,
         "options": options,
     }
     # Only send the "think" key when explicitly requested, so default behaviour
-    # (and existing stage2/stage3 reproducibility) is unchanged.
+    # (and existing stage2/stage4 reproducibility) is unchanged.
     if think is not None:
         body["think"] = think
 
